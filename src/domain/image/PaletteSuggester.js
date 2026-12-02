@@ -18,11 +18,14 @@
  * o contraste máximo é 21:1 (preto e branco), e a cor do meio precisaria de 7:1 contra as
  * outras duas: 7 × 7 = 49:1. A regra do ContrastGuard é a versão possível disso.
  *
- * Os 4 usos (todos passam pelo mesmo cálculo):
+ * Os 5 usos (todos passam pelo mesmo cálculo):
  *  - fromDominants: o melhor trio entre as cores do mosaico (3 a 6 cores);
  *  - fromChoice: exatamente as 3 cores que a pessoa escolheu;
  *  - completeTwo: imagem com 2 cores → a 3ª é um tom mais claro ou mais escuro de uma delas;
- *  - monochrome: imagem com 1 cor → ela mais dois tons dela mesma.
+ *  - monochrome: imagem com 1 cor → ela mais dois tons dela mesma;
+ *  - withFixed (v2.0.0, ADR-22): uma cor TRAVADA (ex.: a Cor do Ano Pantone) que nunca muda e
+ *    termina como cor A. Ela pode ficar com o papel de texto ou de destaque, e não só de fundo:
+ *    é isso que deixa cores médias (como Mocha Mousse) chegarem ao AAA.
  */
 import { Palette } from '../palette/Palette.js';
 import { Oklab } from '../color/Oklab.js';
@@ -36,6 +39,8 @@ const INTRO = Object.freeze({
   choice: 'Paleta com as 3 cores que você escolheu.',
   two: 'A 3ª cor é um tom mais claro ou mais escuro de uma das cores da imagem.',
   mono: 'Paleta monocromática: a cor da imagem com dois tons dela mesma.',
+  fixed: 'A cor A é fixa e não mudou; as outras duas foram escolhidas para dar contraste.',
+  pantone: 'A Cor do Ano é a cor A e não muda; as outras duas foram escolhidas para dar contraste.',
 });
 
 export class PaletteSuggester {
@@ -95,6 +100,23 @@ export class PaletteSuggester {
     return this.#best(trios, 'mono');
   }
 
+  /**
+   * Cor travada + pares candidatos: o melhor trio em que a cor travada NÃO muda (ADR-22).
+   * @param {{ color }} fixed a cor que não pode mudar (termina como cor A)
+   * @param {Array<{ colors: [Color, Color], tag?: any }>} pairs as duplas candidatas (ex.: uma por harmonia)
+   * @param {'fixed'|'pantone'} kind muda só a frase de abertura da mensagem
+   * @returns o resultado de sempre + `tag` (de qual dupla veio)
+   */
+  withFixed(fixed, pairs, kind = 'fixed') {
+    const anchor = { color: fixed.color, share: 0, source: 0, tone: 0, locked: true };
+    const trios = pairs.map(({ colors, tag }) => {
+      const trio = [anchor, ...colors.map((color) => ({ color, share: 0, source: null, tone: 0 }))];
+      trio.tag = tag;
+      return trio;
+    });
+    return this.#best(trios, kind);
+  }
+
   /** Os tons claros e escuros de uma cor (sem repetir HEX), como candidatos sem área na imagem. */
   #tonesOf(color, taken) {
     const out = [];
@@ -125,9 +147,9 @@ export class PaletteSuggester {
       }
     }
     if (!chosen) {
-      return { ok: false, level: null, fellBack: false, bigShift: false, palette: null, sources: [], adjusted: [], message: 'Não consegui chegar nem ao AA com estas cores. Tente outra imagem ou escolha outras cores do mosaico.' };
+      return { ok: false, level: null, fellBack: false, bigShift: false, palette: null, sources: [], adjusted: [], tag: null, message: 'Não consegui chegar nem ao AA com estas cores. Tente outra imagem ou escolha outras cores do mosaico.' };
     }
-    return {
+    const result = PaletteSuggester.#pinLocked({
       ok: true,
       level: chosen.level,
       fellBack,
@@ -135,9 +157,30 @@ export class PaletteSuggester {
       palette: chosen.result.palette,
       sources: chosen.items.map((it) => it.source),
       adjusted: chosen.result.changed,
+      backgroundIndex: 0, // o ContrastGuard usa a cor A como fundo
       textIndex: chosen.result.meta.textIndex,
       accentIndex: chosen.result.meta.accentIndex,
-      message: PaletteSuggester.#message(kind, chosen, { fellBack, bigShift }),
+      tag: chosen.tag ?? null,
+    }, chosen.items.findIndex((it) => it.locked));
+    return { ...result, message: PaletteSuggester.#message(kind, result) };
+  }
+
+  /**
+   * Leva a cor travada para a posição A, renumerando tudo (fundo, texto, destaque, origens e
+   * ajustes). Sem cor travada (ou se ela já é a A), devolve o resultado como está.
+   */
+  static #pinLocked(result, lockedIndex) {
+    if (lockedIndex <= 0) return result;
+    const order = [lockedIndex, ...[0, 1, 2].filter((i) => i !== lockedIndex)];
+    const to = (old) => order.indexOf(old);
+    return {
+      ...result,
+      palette: new Palette(order.map((i) => result.palette.at(i))),
+      sources: order.map((i) => result.sources[i]),
+      adjusted: result.adjusted.map(to).sort((a, b) => a - b),
+      backgroundIndex: to(result.backgroundIndex),
+      textIndex: to(result.textIndex),
+      accentIndex: to(result.accentIndex),
     };
   }
 
@@ -150,6 +193,8 @@ export class PaletteSuggester {
         const palette = new Palette(items.map((it) => it.color));
         const result = this.#guard.enforce(palette, level);
         if (!result.ok || result.palette.distinctCount() < 3) continue;
+        // Cor travada (ADR-22): se o ContrastGuard precisou mexer nela, este arranjo não vale.
+        if (items.some((it, i) => it.locked && !result.palette.at(i).equals(it.color))) continue;
         const shifts = items.map((it, i) => Oklab.distance(Oklab.fromColor(it.color), Oklab.fromColor(result.palette.at(i))));
         const total = shifts.reduce((s, v) => s + v, 0);
         const share = items.reduce((s, it) => s + it.share, 0);
@@ -158,21 +203,20 @@ export class PaletteSuggester {
           - PaletteSuggester.SHIFT_WEIGHT * total
           - PaletteSuggester.TONE_WEIGHT * tone
           + PaletteSuggester.ANCHOR_WEIGHT * items[0].share;
-        out.push({ level, items, result, maxShift: Math.max(...shifts), score });
+        out.push({ level, items, result, maxShift: Math.max(...shifts), score, tag: trio.tag });
       }
     }
     return out;
   }
 
   /** Frase em português simples: o que foi sugerido, em que nível e o que mudou. */
-  static #message(kind, chosen, { fellBack, bigShift }) {
-    const { level, result } = chosen;
+  static #message(kind, { level, fellBack, bigShift, backgroundIndex, textIndex, accentIndex, adjusted }) {
     const L = Palette.LABELS;
     const parts = [INTRO[kind]];
     if (fellBack) parts.push('O AAA pediria mudar demais as cores, então a sugestão ficou no AA.');
     if (bigShift) parts.push('Para chegar ao AA, precisei mudar bastante as cores.');
-    parts.push(`Nível ${level}: o texto na cor ${L[result.meta.textIndex]} sobre o fundo na cor A passa no ${level}, e a cor ${L[result.meta.accentIndex]} serve de destaque (pelo menos 3:1).`);
-    const changed = result.changed.map((i) => L[i]);
+    parts.push(`Nível ${level}: o texto na cor ${L[textIndex]} sobre o fundo na cor ${L[backgroundIndex]} passa no ${level}, e a cor ${L[accentIndex]} serve de destaque (pelo menos 3:1).`);
+    const changed = adjusted.map((i) => L[i]);
     if (changed.length === 0) parts.push('Nenhuma cor precisou de ajuste.');
     else if (changed.length === 1) parts.push(`Para chegar lá, ajustei o brilho da cor ${changed[0]}.`);
     else parts.push(`Para chegar lá, ajustei o brilho das cores ${changed.slice(0, -1).join(', ')} e ${changed.at(-1)}.`);

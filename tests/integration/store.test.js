@@ -367,15 +367,141 @@ describe('HarmonyWorkbench (rascunho das harmonias)', () => {
     expect(bench.state.message.text).toBe('');
   });
 
-  it('reset() descarta o rascunho pendente', () => {
+  it('reset() descarta o rascunho gerado (v2.0.0: no lugar dele entra uma proposta nova, pronta para começar)', () => {
     bench.generate();
+    const generated = bench.state.palette.hexes;
     store.reset();
-    expect(bench.state.pending).toBe(false);
+    expect(bench.state.palette.hexes).not.toEqual(generated);
+    expect(bench.state.pending).toBe(true);
   });
 
   it('aplicar sem nada pendente avisa e não muda nada', () => {
     const mine = store.state.palette;
     expect(bench.apply()).toBe(false);
     expect(store.state.palette.equals(mine)).toBe(true);
+  });
+});
+
+describe('PaletteStore.usePalette — a porta única das 5 maneiras de começar (v2.0.0, ADR-23)', () => {
+  let bus;
+  let store;
+  const events = [];
+
+  beforeEach(() => {
+    events.length = 0;
+    bus = new EventBus();
+    store = PaletteStore.create({ bus, rng: RandomSource.seeded(5) });
+    bus.on(StoreEvent.STARTED, () => events.push('started'));
+  });
+
+  it('sem paleta: vira a primeira paleta, libera o site e não cria passo de desfazer', () => {
+    const p = Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']);
+    store.usePalette(p, { text: 'Paleta de exemplo aplicada.' });
+    expect(store.state.started).toBe(true);
+    expect(store.state.palette.equals(p)).toBe(true);
+    expect(store.canUndo).toBe(false);
+    expect(events).toEqual(['started']);
+    expect(store.state.message.text).toBe('Paleta de exemplo aplicada.');
+  });
+
+  it('com paleta: troca a atual e dá para desfazer, sem anunciar um novo começo', () => {
+    store.usePalette(Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']));
+    events.length = 0;
+    store.usePalette(Palette.fromHexes(['#000000', '#FFFFFF', '#FF0000']), { text: 'Trocada.' });
+    expect(store.canUndo).toBe(true);
+    expect(events).toEqual([]);
+    store.undo();
+    expect(store.state.palette.hexes).toEqual(['#264653', '#E9C46A', '#F4F1DE']);
+  });
+
+  it('a mensagem padrão diz o que fazer em seguida', () => {
+    store.usePalette(Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']));
+    expect(store.state.message.text).toMatch(/Ajuste/);
+  });
+
+  it('exemplo sorteado: usa uma das paletas prontas', () => {
+    store.useRandomPreset();
+    const hexes = store.state.palette.hexes.join();
+    expect(store.presets.list().some((p) => p.hexes.join() === hexes)).toBe(true);
+    expect(store.state.started).toBe(true);
+  });
+
+  it('aplicar uma paleta pronta antes de começar também libera o site', () => {
+    const preset = store.presets.list()[0];
+    store.applyPreset(preset.id);
+    expect(store.state.started).toBe(true);
+    expect(store.canUndo).toBe(false);
+  });
+});
+
+describe('PaletteStore — 60-30-10 com fundo claro ou escuro (v2.0.0, RF-42)', () => {
+  let store;
+  const p = Palette.fromHexes(['#7A5C8C', '#F4EEE0', '#1D2B53']); // média, clara, escura
+
+  beforeEach(() => {
+    store = PaletteStore.create({ bus: new EventBus(), rng: RandomSource.seeded(5), initialPalette: p });
+  });
+
+  it('começa na sugestão do Paletrês', () => {
+    expect(store.state.rolesMode).toBe('auto');
+  });
+
+  it('fundo claro: a cor mais clara vai para o fundo', () => {
+    store.setBackground('light');
+    expect(store.state.rolesMode).toBe('light');
+    expect(store.state.roles.dominant).toBe(1);
+  });
+
+  it('fundo escuro: a cor mais escura vai para o fundo', () => {
+    store.setBackground('dark');
+    expect(store.state.roles.dominant).toBe(2);
+  });
+
+  it('com fundo escuro escolhido, trocar a paleta recalcula o fundo escuro', () => {
+    store.setBackground('dark');
+    store.setPalette(Palette.fromHexes(['#000000', '#FF9900', '#FFFFFF']));
+    expect(store.state.roles.dominant).toBe(0);
+  });
+
+  it('mexer num seletor manual passa para o modo manual; "Usar a sugestão" volta ao automático', () => {
+    store.setBackground('light');
+    store.setRoles({ dominant: 0, secondary: 1, accent: 2 });
+    expect(store.state.rolesMode).toBe('manual');
+    store.resetRoles();
+    expect(store.state.rolesMode).toBe('auto');
+  });
+
+  it('fundo inválido é recusado', () => {
+    expect(() => store.setBackground('azul')).toThrow();
+  });
+});
+
+describe('HarmonyWorkbench antes da primeira paleta (v2.0.0)', () => {
+  it('já mostra uma paleta pronta para usar, sem as cores da marca (RF-19)', () => {
+    const bus = new EventBus();
+    const store = PaletteStore.create({ bus, rng: RandomSource.seeded(9) });
+    const bench = HarmonyWorkbench.create({ store, bus });
+    expect(bench.state.pending).toBe(true);
+    expect(bench.state.palette.hexes).not.toEqual(Palette.default().hexes);
+  });
+
+  it('"Usar esta paleta" vira a primeira paleta da pessoa', () => {
+    const bus = new EventBus();
+    const store = PaletteStore.create({ bus, rng: RandomSource.seeded(9) });
+    const bench = HarmonyWorkbench.create({ store, bus });
+    const draft = bench.state.palette;
+    expect(bench.apply()).toBe(true);
+    expect(store.state.started).toBe(true);
+    expect(store.state.palette.equals(draft)).toBe(true);
+    expect(store.canUndo).toBe(false);
+  });
+
+  it('depois de "Começar do zero", o rascunho volta a ser uma paleta pronta, sem as cores da marca', () => {
+    const bus = new EventBus();
+    const store = PaletteStore.create({ bus, rng: RandomSource.seeded(9), initialPalette: Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']) });
+    const bench = HarmonyWorkbench.create({ store, bus });
+    store.reset();
+    expect(bench.state.pending).toBe(true);
+    expect(bench.state.palette.hexes).not.toEqual(Palette.default().hexes);
   });
 });

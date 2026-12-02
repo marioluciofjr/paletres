@@ -27,6 +27,11 @@ export class PaletteGenerator {
     return HarmonyStrategy.randomBase(this.#rng);
   }
 
+  /** Sorteia um item de uma lista (ex.: um exemplo pronto, na seção Escolha). */
+  pick(list) {
+    return this.#rng.pick(list);
+  }
+
   /** Sorteia o id de uma das harmonias cadastradas. */
   randomHarmonyId() {
     return this.#rng.pick(this.#harmonies.list()).id;

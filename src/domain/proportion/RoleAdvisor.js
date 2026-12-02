@@ -41,15 +41,29 @@ export class RoleAdvisor {
     };
   }
 
-  /** @returns {{ roles: Record<string, number>, message: string }} */
-  suggest(palette) {
+  /**
+   * @param {{ background?: 'light'|'dark' }} options v2.0.0 (RF-42): "light" prende a cor mais clara
+   *   no fundo; "dark", a mais escura. Os outros dois papéis continuam sendo escolhidos pela nota.
+   * @returns {{ roles: Record<string, number>, message: string }}
+   */
+  suggest(palette, { background } = {}) {
+    const fixedBackground = RoleAdvisor.#backgroundIndex(palette, background);
     let best = null;
     for (const [d, s, a] of PERMUTATIONS) {
+      if (fixedBackground !== null && d !== fixedBackground) continue;
       const roles = { [Role.DOMINANT]: d, [Role.SECONDARY]: s, [Role.ACCENT]: a };
       const score = this.#score(palette, roles);
       if (!best || score > best.score) best = { roles, score };
     }
     return { roles: best.roles, message: this.#message(palette, best.roles) };
+  }
+
+  /** Índice da cor mais clara ("light") ou mais escura ("dark"); null sem preferência. */
+  static #backgroundIndex(palette, background) {
+    if (!background) return null;
+    const lum = palette.colors.map((c) => Wcag2Contrast.luminance(c));
+    const target = background === 'light' ? Math.max(...lum) : Math.min(...lum);
+    return lum.indexOf(target);
   }
 
   #score(palette, roles) {

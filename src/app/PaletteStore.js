@@ -28,6 +28,14 @@ export const StoreEvent = Object.freeze({
 
 const HISTORY_LIMIT = 60;
 
+/**
+ * De onde vêm os papéis do 60-30-10 (RF-42, v2.0.0):
+ *  - auto: a sugestão do Paletrês; light/dark: a cor mais clara/escura no fundo; manual: a pessoa escolheu.
+ */
+export const RolesMode = Object.freeze({ AUTO: 'auto', LIGHT: 'light', DARK: 'dark', MANUAL: 'manual' });
+
+const FIRST_PALETTE_TEXT = 'Pronto! Agora ajuste as cores na seção Ajuste e veja a paleta em uso na seção Compare.';
+
 export class PaletteStore {
   #bus;
   #harmonies;
@@ -42,7 +50,7 @@ export class PaletteStore {
   #guardLevel = GuardLevel.NONE;
   #started;
   #roles;
-  #rolesAuto = true;
+  #rolesMode = RolesMode.AUTO;
   #message = { kind: 'info', text: '' };
   #past = [];
   #future = [];
@@ -87,7 +95,8 @@ export class PaletteStore {
       guardLevel: this.#guardLevel,
       started: this.#started,
       roles: { ...this.#roles },
-      rolesAuto: this.#rolesAuto,
+      rolesAuto: this.#rolesMode === RolesMode.AUTO,
+      rolesMode: this.#rolesMode,
       message: { ...this.#message },
     });
   }
@@ -132,7 +141,7 @@ export class PaletteStore {
     }
     if (record) this.checkpoint();
     this.#palette = palette;
-    if (this.#rolesAuto) this.#roles = this.#advisor.suggest(palette).roles;
+    this.#recomputeRoles();
     this.#bus.emit(StoreEvent.PALETTE, this.state);
     if (message) this.#setMessage(message);
   }
@@ -218,18 +227,18 @@ export class PaletteStore {
     // Guardamos tudo antes de apagar: um clique errado não pode perder o trabalho (auditoria UX A1).
     this.#beforeReset = {
       palette: this.#palette, past: this.#past, future: this.#future,
-      roles: this.#roles, rolesAuto: this.#rolesAuto, selectedIndex: this.#selectedIndex,
+      roles: this.#roles, rolesMode: this.#rolesMode, selectedIndex: this.#selectedIndex,
     };
     this.#started = false;
     this.#past = [];
     this.#future = [];
     this.#selectedIndex = 0;
-    this.#rolesAuto = true;
+    this.#rolesMode = RolesMode.AUTO;
     this.#palette = Palette.default();
     this.#roles = this.#advisor.suggest(this.#palette).roles;
     this.#bus.emit(StoreEvent.HISTORY, this.#historyState());
     this.#bus.emit(StoreEvent.PALETTE, this.state);
-    this.#setMessage({ kind: 'info', text: 'Tudo limpo. Clique em "Gerar paleta" para começar de novo. Apagou sem querer? Use "Recuperar minha paleta" ou Ctrl+Z.' });
+    this.#setMessage({ kind: 'info', text: 'Tudo limpo. Escolha uma paleta na seção Escolha para começar de novo. Apagou sem querer? Use "Recuperar minha paleta" ou Ctrl+Z.' });
     this.#bus.emit(StoreEvent.RESET, this.state);
   }
 
@@ -243,7 +252,7 @@ export class PaletteStore {
     this.#past = saved.past;
     this.#future = saved.future;
     this.#roles = saved.roles;
-    this.#rolesAuto = saved.rolesAuto;
+    this.#rolesMode = saved.rolesMode;
     this.#selectedIndex = saved.selectedIndex;
     this.#bus.emit(StoreEvent.HISTORY, this.#historyState());
     this.#bus.emit(StoreEvent.PALETTE, this.state);
@@ -258,14 +267,35 @@ export class PaletteStore {
    * depois de começar, é uma troca de paleta comum, que pode ser desfeita.
    */
   adopt(palette) {
+    this.usePalette(palette, this.#started
+      ? { kind: 'info', text: 'Abri a paleta do link.' }
+      : { kind: 'success', text: 'Abri a paleta do link. Agora ajuste as cores do seu jeito.' });
+  }
+
+  /**
+   * A porta única das 5 maneiras de começar da seção Escolha (v2.0.0, ADR-23):
+   * exemplos, "Sua paleta", imagem, harmonias e Pantone.
+   *  - sem paleta: ela vira a primeira, libera o site (STARTED) e não cria passo de desfazer;
+   *  - com paleta: troca a atual, e "Desfazer" traz a anterior de volta.
+   * @param {Palette} palette
+   * @param {{ kind?: string, text?: string }} [message] sem texto, usa a frase padrão de "próximo passo"
+   */
+  usePalette(palette, message = {}) {
+    const msg = { kind: message.kind ?? 'success', text: message.text ?? FIRST_PALETTE_TEXT };
     if (this.#started) {
-      this.setPalette(palette, { message: { kind: 'info', text: 'Abri a paleta do link.' } });
+      this.setPalette(palette, { message: msg });
       return;
     }
     this.#started = true;
     this.#beforeReset = null;
-    this.setPalette(palette, { record: false, message: { kind: 'success', text: 'Abri a paleta do link. Agora ajuste as cores do seu jeito.' } });
+    this.setPalette(palette, { record: false, message: msg });
     this.#bus.emit(StoreEvent.STARTED, this.state);
+  }
+
+  /** "Sortear um exemplo" (Escolha → Exemplos): uma das paletas prontas, ao acaso. */
+  useRandomPreset() {
+    const preset = this.#generator.pick(this.#presets.list());
+    this.usePalette(preset.palette, { kind: 'info', text: `Exemplo sorteado: "${preset.name}". ${preset.description}` });
   }
 
   /** "Consertar contraste": aplica a garantia à paleta atual (padrão AA). */
@@ -276,7 +306,7 @@ export class PaletteStore {
 
   applyPreset(id) {
     const preset = this.#presets.get(id);
-    this.setPalette(preset.palette, { message: { kind: 'info', text: `Paleta "${preset.name}" aplicada: ${preset.description}` } });
+    this.usePalette(preset.palette, { kind: 'info', text: `Paleta "${preset.name}" aplicada: ${preset.description}` });
   }
 
   // ---------- seleção e configurações ----------
@@ -301,13 +331,19 @@ export class PaletteStore {
 
   setRoles(roles) {
     this.#roles = { ...roles };
-    this.#rolesAuto = false;
+    this.#rolesMode = RolesMode.MANUAL;
     this.#emitSettings();
   }
 
   resetRoles() {
-    this.#rolesAuto = true;
-    this.#roles = this.#advisor.suggest(this.#palette).roles;
+    this.setBackground(RolesMode.AUTO);
+  }
+
+  /** 60-30-10 (RF-42): "auto" (sugestão), "light" (cor mais clara no fundo) ou "dark" (a mais escura). */
+  setBackground(mode) {
+    if (![RolesMode.AUTO, RolesMode.LIGHT, RolesMode.DARK].includes(mode)) throw new Error(`Fundo inválido: ${mode}`);
+    this.#rolesMode = mode;
+    this.#recomputeRoles();
     this.#emitSettings();
   }
 
@@ -322,9 +358,16 @@ export class PaletteStore {
 
   // ---------- internos ----------
 
+  /** Recalcula os papéis conforme o modo; no modo manual, a escolha da pessoa fica. */
+  #recomputeRoles() {
+    if (this.#rolesMode === RolesMode.MANUAL) return;
+    const background = this.#rolesMode === RolesMode.AUTO ? undefined : this.#rolesMode;
+    this.#roles = this.#advisor.suggest(this.#palette, { background }).roles;
+  }
+
   #restore(palette) {
     this.#palette = palette;
-    if (this.#rolesAuto) this.#roles = this.#advisor.suggest(palette).roles;
+    this.#recomputeRoles();
     this.#bus.emit(StoreEvent.PALETTE, this.state);
     this.#bus.emit(StoreEvent.HISTORY, this.#historyState());
   }

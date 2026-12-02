@@ -62,7 +62,7 @@ Legenda: ✅ concluída · 🔄 em andamento · ⏳ pendente
 | :--- | :--- | :--- | :--- | :--- |
 | T40 | Specs da 2.0 (PRD RF-37 a RF-43, ADR-20 a ADR-23, ordem das seções no DESIGN) | todos | Claude | ✅ |
 | T41 | Domínio Pantone: `PantoneCatalog` (28 anos, links conferidos) e cor travada no `PaletteSuggester` + `PantonePaletteBuilder` (os 28 anos chegam ao AAA com a cor do ano intacta) | RF-40, ADR-21, ADR-22 | Claude | ✅ |
-| T42 | Estado: `PaletteStore.usePalette` (toda maneira de começar) e papéis por fundo claro/escuro | RF-38, RF-42, ADR-23 | Claude | ⏳ |
+| T42 | Estado: `PaletteStore.usePalette` (toda maneira de começar) e papéis por fundo claro/escuro (`setBackground`, `RolesMode`), `useRandomPreset` e o rascunho das harmonias que já nasce pronto | RF-38, RF-42, ADR-23 | Claude | ✅ |
 | T43 | Página em 5 seções, menu, início, aviso "Escolha uma paleta primeiro" (`SectionLock`) e "Voltar para Escolha" | RF-37, RF-43, ADR-20 | Claude | ⏳ |
 | T44 | Escolha: abas (`ChooseTabs`), Exemplos + sortear, Sua paleta (`HexEntryForm`), Imagem e Harmonias movidas | RF-38, RF-39 | Claude | ⏳ |
 | T45 | Escolha → Pantone: `PantonePanel` + `PantoneCard` | RF-40 | Claude | ⏳ |

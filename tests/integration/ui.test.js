@@ -193,7 +193,9 @@ describe('ComparisonGrid', () => {
 });
 
 describe('PresetBar e HistoryToolbar', () => {
+  // v2.0.0: a 1ª paleta não tem "antes" para desfazer (ADR-23). Por isso começamos com uma.
   it('aplica uma paleta pronta com um clique e permite desfazer (RF-19, RF-21)', () => {
+    store.usePalette(Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']));
     new PresetBar({ root, store }).mount();
     const toolbar = document.createElement('div');
     document.body.append(toolbar);
@@ -205,16 +207,17 @@ describe('PresetBar e HistoryToolbar', () => {
     expect(store.state.palette.hexes).toEqual(['#09251C', '#F8EADC', '#A55704']);
     expect(undo.getAttribute('aria-disabled')).toBe('false');
     undo.click();
-    expect(store.state.palette.hexes[0]).toBe('#230023');
+    expect(store.state.palette.hexes[0]).toBe('#264653');
   });
 
   it('Ctrl+Z desfaz, mas não quando a pessoa digita num campo', () => {
+    store.usePalette(Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']));
     const toolbar = document.createElement('div');
     document.body.append(toolbar);
     new HistoryToolbar({ root: toolbar, store, bus, doc: document }).mount();
     store.applyPreset('cafe-floresta');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true }));
-    expect(store.state.palette.hexes[0]).toBe('#230023');
+    expect(store.state.palette.hexes[0]).toBe('#264653');
   });
 });
 

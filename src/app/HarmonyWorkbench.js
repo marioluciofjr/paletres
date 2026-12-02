@@ -11,6 +11,7 @@
  * histórico próprio, então checkpoint e recordFrom não fazem nada.
  */
 import { StoreEvent } from './PaletteStore.js';
+import { GuardLevel } from '../domain/guard/ContrastGuard.js';
 
 export const DraftEvent = Object.freeze({
   PALETTE: 'draft:changed',
@@ -42,14 +43,24 @@ export class HarmonyWorkbench {
       this.#emit();
     });
     this.#bus.on(StoreEvent.RESET, () => this.#onReset());
+    // v2.0.0: a harmonia é uma das 5 maneiras de começar. Sem paleta ainda, o rascunho já
+    // nasce com uma paleta pronta (e nunca com as cores da marca, que ficam escondidas, RF-19).
+    if (!this.#store.state.started) this.#seedDraft();
   }
 
-  /** Chamado no "Começar do zero": o rascunho some junto com a paleta. */
+  /** Chamado no "Começar do zero": a paleta some, e o rascunho volta a ser uma proposta pronta. */
   #onReset() {
-    this.#pending = false;
-    this.#palette = this.#store.state.palette;
-    this.#message = { kind: 'info', text: '' };
+    this.#seedDraft();
     this.#emit();
+  }
+
+  /** Proposta inicial: a harmonia escolhida na seção, com um tom base sorteado e contraste AA. */
+  #seedDraft() {
+    const { harmonyId } = this.#store.state;
+    const { palette } = this.#generator.generate({ base: this.#generator.randomBase(), harmonyId, guardLevel: GuardLevel.AA });
+    this.#palette = palette;
+    this.#pending = true;
+    this.#message = { kind: 'info', text: '' };
   }
 
   /** Compara pelo HEX: em cinzas, mudar a matiz muda o HSB mas não a cor que se vê. */
@@ -99,11 +110,13 @@ export class HarmonyWorkbench {
   apply() {
     if (!this.#pending) return false;
     const draft = this.#palette;
+    const first = !this.#store.state.started;
     this.#pending = false;
     this.#message = { kind: 'info', text: '' };
-    this.#store.setPalette(draft, {
-      message: { kind: 'success', text: 'Paleta nova aplicada nos passos 1 a 4. Quer a anterior de volta? Use "Desfazer" no Passo 1.' },
-    });
+    // Pela porta única (ADR-23): sem paleta, ela vira a primeira; com paleta, troca com Desfazer.
+    this.#store.usePalette(draft, first
+      ? {}
+      : { kind: 'success', text: 'Paleta da harmonia aplicada. Quer a anterior de volta? Use "Desfazer" na seção Ajuste.' });
     this.#emit();
     return true;
   }

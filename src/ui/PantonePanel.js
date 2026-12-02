@@ -25,6 +25,8 @@ export class PantonePanel {
   #cardSlot;
   #suggestion;
   #options;
+  #live;
+  #liveTimer = null;
 
   constructor({ root, store, catalog = new PantoneCatalog(), builder = new PantonePaletteBuilder() }) {
     this.#root = root;
@@ -35,23 +37,26 @@ export class PantonePanel {
 
   mount() {
     const selectId = Dom.uid('ano-pantone');
-    this.#select = Dom.el('select', { id: selectId, class: 'select', on: { change: () => this.#render() } },
+    this.#select = Dom.el('select', { id: selectId, class: 'select', on: { change: () => this.#onYearChange() } },
       this.#catalog.list().map((e) => Dom.el('option', { value: String(e.year), text: `${e.year}: ${e.name}` })));
     this.#cardSlot = Dom.el('div', { class: 'pantone__card' });
     this.#suggestion = Dom.el('div', { class: 'image-suggestion pantone__suggestion' });
     this.#options = Dom.el('ul', { class: 'pantone-options' });
+    this.#live = Dom.el('p', { class: 'visually-hidden', role: 'status' });
 
     Dom.replace(this.#root, [
       Dom.el('div', { class: 'field pantone__year' }, [
         Dom.el('label', { class: 'field__label', for: selectId, text: 'Escolha o ano da Cor do Ano Pantone' }),
         this.#select,
       ]),
+      this.#live,
       Dom.el('div', { class: 'pantone__layout' }, [
         this.#cardSlot,
         Dom.el('div', { class: 'pantone__result' }, [
           this.#suggestion,
           Dom.el('details', { class: 'pantone__more' }, [
-            Dom.el('summary', { class: 'btn btn--ghost' }, 'Ver outras harmonias com esta cor'),
+            // A seta gira quando a lista abre: quem enxerga vê o estado (o leitor de tela já ouve "expandido").
+            Dom.el('summary', { class: 'btn btn--ghost' }, ['Ver outras harmonias com esta cor', Dom.el('span', { class: 'pantone__chevron', 'aria-hidden': 'true', text: '▾' })]),
             Dom.el('p', { class: 'field__label', text: 'Cada harmonia usa a Cor do Ano como tom base. A Cor do Ano continua sendo a cor A em todas.' }),
             this.#options,
           ]),
@@ -75,6 +80,21 @@ export class PantonePanel {
     Dom.replace(this.#options, built.options.map((option) => this.#optionRow(entry, option)));
   }
 
+  /**
+   * Troca de ano: redesenha na hora e anuncia com pausa de 600 ms. No Windows, as setas num
+   * seletor fechado trocam de ano a cada tecla; sem a pausa, o leitor de tela falaria todos (a11y-web B4).
+   */
+  #onYearChange() {
+    this.#render();
+    const entry = this.#catalog.get(Number(this.#select.value));
+    const { auto } = this.#build(entry);
+    clearTimeout(this.#liveTimer);
+    this.#live.textContent = '';
+    this.#liveTimer = setTimeout(() => {
+      this.#live.textContent = `${entry.year}, ${entry.name}: sugestão com contraste ${auto.result.level}, harmonia ${auto.harmony.name}.`;
+    }, 600);
+  }
+
   /** Calcula uma vez por ano e guarda. */
   #build(entry) {
     if (!this.#cache.has(entry.year)) this.#cache.set(entry.year, this.#builder.build(entry));
@@ -92,9 +112,10 @@ export class PantonePanel {
         Dom.el('span', {}, [Dom.el('strong', { text: `Cor ${Palette.LABELS[i]}` }), ` ${color.hex} `,
           Dom.el('span', { class: 'image-suggestion__origin', text: i === 0 ? `(${entry.name}, a Cor do Ano)` : `(${harmony.name.toLowerCase()})` })]),
       ]))),
-      Dom.el('p', { class: 'image-suggestion__message', text: `Harmonia que deu o melhor contraste: ${harmony.name}. ${result.message}` }),
+      // Auditoria UX (item 4): a ação principal vem logo depois das cores; o texto técnico, depois dela.
       Dom.el('button', { type: 'button', class: 'btn btn--primary', 'data-action': 'use-pantone', on: { click: () => this.#use(entry, harmony, result) } },
         [Icons.svg('check'), 'Usar esta paleta']),
+      Dom.el('p', { class: 'image-suggestion__message', text: `Harmonia que deu o melhor contraste: ${harmony.name}. ${result.message}` }),
     ]);
   }
 

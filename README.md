@@ -4,9 +4,9 @@
 
 ![site no ar - paletres.prazocerto.me](https://img.shields.io/badge/site%20no%20ar-paletres.prazocerto.me-42ffff?labelColor=230023)
 ![license - Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green)
-![versão - 1.2.0](https://img.shields.io/badge/vers%C3%A3o-1.2.0-230023)
+![versão - 2.0.0](https://img.shields.io/badge/vers%C3%A3o-2.0.0-230023)
 ![acessibilidade - WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-230023)
-![testes - 279 Vitest + 69 Playwright](https://img.shields.io/badge/testes-279%20Vitest%20%2B%2069%20Playwright-230023)
+![testes - 390 Vitest + 85 Playwright](https://img.shields.io/badge/testes-390%20Vitest%20%2B%2085%20Playwright-230023)
 ![site - prazocerto.me](https://img.shields.io/badge/site-prazocerto.me-230023)
 ![linkedin - @marioluciofjr](https://img.shields.io/badge/linkedin-marioluciofjr-blue)
 
@@ -15,8 +15,8 @@
 * [Introdução](#introdução)
 * [Acesse o site](#acesse-o-site)
 * [Estrutura do projeto](#estrutura-do-projeto)
-  * [Os 4 passos](#os-4-passos)
-  * [Ferramentas extras](#ferramentas-extras)
+  * [As 5 seções](#as-5-seções)
+  * [As 5 maneiras de começar](#as-5-maneiras-de-começar)
   * [Para quem não é designer](#para-quem-não-é-designer)
   * [Arquitetura do código](#arquitetura-do-código)
   * [Testes](#testes)
@@ -56,33 +56,35 @@ Os links compartilhados pelo Paletrês também usam esse endereço, no formato `
 
 ## Estrutura do projeto
 
-O site é uma página única (one page). Ele abre vazio, com 3 círculos "?". O botão **Gerar paleta** sorteia 3 cores que combinam e que dão para ler (contraste AA garantido) e libera os passos.
+O site é uma página única (one page), dividida em 5 seções. Ele abre com 3 círculos "?": a primeira paleta vem da seção **Escolha**, de uma das 5 maneiras de começar. Até lá, as outras seções mostram o aviso "Escolha uma paleta primeiro".
 
-### Os 4 passos
+### As 5 seções
 
-| Passo | O que você faz | Recursos |
+| Seção | O que você faz | Recursos |
 |-------|----------------|----------|
-| 1. Escolha | Ajusta as 3 cores | Campo HEX, seletor visual, sliders de Matiz, Saturação e Brilho, 15 paletas prontas do Color Hunt, Sortear, Desfazer, Refazer e Começar do zero |
-| 2. Confira | Vê se dá para ler | As 3 comparações pela WCAG 2.2 (uma por par, com as duas prévias), veredito em linguagem simples e o botão Consertar contraste (AA ou AAA) |
-| 3. Teste | Vê a paleta em uso | Mockups de site e de app pela regra 60-30-10, com sugestão de qual cor vai no fundo, nos cards e nos botões, paleta a partir de uma imagem (mosaico com até 6 cores e sugestão do trio com contraste AAA ou AA) e color grading numa foto |
-| 4. Exporte | Leva a paleta embora | Imagem PNG, variáveis CSS, JSON e link compartilhável (`?p=rrggbb-rrggbb-rrggbb`) |
+| Escolha | Começa ou troca a paleta | 5 maneiras de começar, em abas (veja abaixo) |
+| Ajuste | Edita as cores e confere se dá para ler | As 3 cores (campo HEX e seletor visual), Desfazer, Refazer e Começar do zero; as 3 comparações pela WCAG 2.2 (uma por par, com as duas prévias), com veredito em linguagem simples e o botão Consertar contraste (AA ou AAA); e os sliders de Matiz, Saturação e Brilho |
+| Compare | Vê a paleta em uso | Mockups de site e de app pela regra 60-30-10 (sugestão do Paletrês, fundo claro, fundo escuro ou papéis escolhidos à mão), color grading numa foto, simulação de daltonismo e tons claros e escuros |
+| Exporte | Leva a paleta embora | Imagem PNG, variáveis CSS, JSON e link compartilhável (`?p=rrggbb-rrggbb-rrggbb`) |
+| Aprenda | Entende os conceitos | Contraste, harmonias, proporção áurea, Fibonacci, 60-30-10, tons, daltonismo, color grading, cores em imagens com IA e a Pantone, sempre com fonte oficial |
 
-### Ferramentas extras
+### As 5 maneiras de começar
 
-| Ferramenta | Usa a sua paleta? | O que faz |
-|------------|-------------------|-----------|
-| Daltonismo | Sim | Mostra a paleta como pessoas com protanopia, deuteranopia, tritanopia e acromatopsia veem |
-| Harmonias do círculo cromático | Cria uma paleta nova | 11 harmonias, inclusive proporção áurea, Fibonacci e âncora de contraste, num rascunho que só substitui a sua paleta no clique em "Usar esta paleta" |
-| Tons claros e escuros | Sim | 9 tons mais claros e 9 mais escuros de cada cor. Um clique copia o HEX |
-| Paleta a partir de uma imagem (no Passo 3) | Cria uma paleta nova | Acha até 6 cores principais de uma foto, ilustração ou print, mostra num mosaico e sugere o melhor trio com contraste. Você também pode escolher as 3 cores no mosaico. A imagem fica em miniatura, para você lembrar qual escolheu |
+| Maneira | O que faz |
+|---------|-----------|
+| Exemplos | 15 paletas prontas do Color Hunt e o botão "Sortear um exemplo" |
+| Sua paleta | Você digita os 3 códigos HEX que já tem, com ou sem # |
+| Imagem | Acha até 6 cores principais de uma foto, ilustração ou print, mostra num mosaico e sugere o melhor trio com contraste AAA ou AA. Você também pode escolher as 3 cores no mosaico |
+| Harmonias | 11 harmonias do círculo cromático, inclusive proporção áurea, Fibonacci e âncora de contraste, num rascunho que só vira a sua paleta no clique em "Usar esta paleta" |
+| Pantone | Escolha um ano de 2000 a 2027: a Cor do Ano da Pantone vira a cor A (sem mudar) e o Paletrês sugere as outras duas com contraste AAA ou AA. Dá para ver a sugestão de cada harmonia. Os HEX são aproximados, e o card é recriado no site, sem o logotipo da Pantone |
 
 ### Para quem não é designer
 
 - Cada card abre com um veredito simples, como "Bom: pode usar em textos". Os números vêm depois.
 - Cada termo técnico tem um botão "O que é isso?" com a explicação ali mesmo.
-- A seção "Aprenda" explica contraste, harmonias, proporção áurea, Fibonacci, regra 60-30-10, tons claros e escuros, daltonismo, color grading no cinema e o papel das cores em imagens geradas por IA. Cada explicação traz o link de uma fonte oficial.
+- A seção "Aprenda" explica contraste, harmonias, proporção áurea, Fibonacci, regra 60-30-10, tons claros e escuros, daltonismo, color grading no cinema, o papel das cores em imagens geradas por IA, quem é a Pantone e como ela escolhe a Cor do Ano. Cada explicação traz o link de uma fonte oficial.
 - Nada se perde: Desfazer, Refazer e "Recuperar minha paleta" depois de um "Começar do zero".
-- Sem rolar a página de volta: o botão "Voltar ao Passo 1", no canto da tela, leva direto às 3 cores.
+- Sem rolar a página de volta: o botão "Voltar para Escolha", no canto da tela, leva direto à seção Escolha.
 
 ### Arquitetura do código
 
@@ -90,10 +92,10 @@ O código é JavaScript orientado a objetos, com alta coesão e baixo acoplament
 
 | Camada | Pasta | Exemplos de classes | Responsabilidade |
 |--------|-------|---------------------|------------------|
-| Domínio | `src/domain` | `Color`, `Palette`, `Wcag2Contrast`, `PaletteComparator`, `HarmonyStrategy` (11 subclasses), `ContrastGuard`, `GradientMap`, `ColorBlindSimulator`, `ImagePaletteExtractor`, `PaletteSuggester` | Regras puras de cor, contraste, harmonia, color grading, cores de uma imagem e exportação |
-| Aplicação | `src/app` | `PaletteStore`, `PaletteGenerator`, `HarmonyWorkbench`, `EventBus` | Estado único, geração de paletas, rascunho das harmonias e avisos entre componentes |
+| Domínio | `src/domain` | `Color`, `Palette`, `Wcag2Contrast`, `PaletteComparator`, `HarmonyStrategy` (11 subclasses), `ContrastGuard`, `GradientMap`, `ColorBlindSimulator`, `ImagePaletteExtractor`, `PaletteSuggester`, `PantoneCatalog` | Regras puras de cor, contraste, harmonia, color grading, cores de uma imagem, Cor do Ano Pantone e exportação |
+| Aplicação | `src/app` | `PaletteStore`, `PaletteGenerator`, `HarmonyWorkbench`, `PantonePaletteBuilder`, `EventBus` | Estado único (com uma porta só para as 5 maneiras de começar), geração de paletas, rascunho das harmonias, paletas da Pantone e avisos entre componentes |
 | Infraestrutura | `src/infra` | `UrlStateCodec`, `ClipboardService`, `CanvasPngRenderer`, `ImageFileLoader`, `RandomSource` | Conversa com o navegador: endereço, área de transferência, canvas, abertura de imagens e sorteio |
-| Interface | `src/ui` | `PaletteGate`, `ComparisonGrid`, `HarmonyPanel`, `ImagePalettePanel`, `ColorGradingPanel` | Um componente por seção da página |
+| Interface | `src/ui` | `SectionLock`, `ChooseTabs`, `HexEntryForm`, `PantonePanel`, `ComparisonGrid`, `HarmonyPanel`, `ImagePalettePanel`, `ColorGradingPanel` | Um componente por seção da página |
 | Composição | `src/main.js` | `PaletresApp` | Cria as peças e entrega a cada uma só o que ela precisa |
 
 Padrões de projeto usados: Value Object, Strategy, Registry, Observer, Template Method e injeção de dependência. As decisões técnicas ficam registradas como ADRs em [`specs/ARCHITECTURE.md`](specs/ARCHITECTURE.md).
@@ -166,13 +168,12 @@ Outros comandos:
 
 ## Como usar
 
-1. Abra **[paletres.prazocerto.me](https://paletres.prazocerto.me)** e clique em **Gerar paleta**.
-2. No Passo 1, ajuste as cores ou escolha uma das 15 paletas prontas.
-3. No Passo 2, leia o veredito de cada par. Se algum par não der para ler, clique em **Consertar contraste**.
-4. No Passo 3, veja a paleta num site, num app e numa foto.
-5. No Passo 4, baixe a imagem, copie o CSS ou copie o link para compartilhar.
+1. Abra **[paletres.prazocerto.me](https://paletres.prazocerto.me)** e, na seção **Escolha**, comece por um exemplo, pelos seus códigos HEX, por uma imagem, por uma harmonia ou pela Cor do Ano da Pantone.
+2. Em **Ajuste**, edite as cores e leia o veredito de cada par. Se algum par não der para ler, clique em **Consertar contraste**.
+3. Em **Compare**, veja a paleta num site, num app (com fundo claro ou escuro), numa foto, pelos olhos de quem tem daltonismo e em tons mais claros e mais escuros.
+4. Em **Exporte**, baixe a imagem, copie o CSS ou copie o link para compartilhar.
 
-Sem ideia de cores? Vá em **Harmonias**, escolha um tipo, gere uma paleta nova e clique em **Usar esta paleta**.
+Sem ideia de cores? Em **Escolha**, clique em **Sortear um exemplo** ou escolha um ano na aba **Pantone**.
 
 ## Links úteis
 * [Paletrês no ar — paletres.prazocerto.me](https://paletres.prazocerto.me)
@@ -183,6 +184,8 @@ Sem ideia de cores? Vá em **Harmonias**, escolha um tipo, gere uma paleta nova 
 * [Color Hunt, paletas feitas por designers](https://colorhunt.co)
 * [Color Shark](https://colorshark.io)
 * [Make Tints and Shades](https://maketintsandshades.com)
+* [Como a Pantone seleciona a Cor do Ano — Pantone Brasil](https://www.pantone.com.br/artigos/cor-do-ano/como-a-pantone-seleciona-a-pantone-cor-do-ano/)
+* [Color Name, a fonte dos HEX aproximados da Pantone](https://www.color-name.com)
 * [Simulação de daltonismo — Machado, Oliveira e Fernandes (2009), UFRGS](https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html)
 * [Daltonismo — National Eye Institute](https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness)
 * [Psicologia das Cores — Elliot e Maier, Annual Review of Psychology](https://www.annualreviews.org/content/journals/10.1146/annurev-psych-010213-115035)
@@ -194,7 +197,7 @@ Abra uma issue para relatar um erro, um cálculo de contraste suspeito ou uma id
 ## Licença
 Este projeto está licenciado sob a Licença Apache 2.0. Veja os arquivos [LICENSE](LICENSE) e [NOTICE](NOTICE) para mais detalhes.
 
-A licença não cobre marcas: o nome e o logotipo da **Prazo Certo** são de Mário Lúcio, e o **Clawd** é o mascote do Claude Code, da Anthropic. Se você fizer um fork, troque a identidade visual pela sua.
+A licença não cobre marcas: o nome e o logotipo da **Prazo Certo** são de Mário Lúcio, e o **Clawd** é o mascote do Claude Code, da Anthropic. **PANTONE®** é marca registrada da Pantone LLC; o Paletrês não tem relação com a Pantone e só cita o código e o nome de cada Cor do Ano, como referência. Se você fizer um fork, troque a identidade visual pela sua.
 
 ## Contato
 Mário Lúcio - Prazo Certo®

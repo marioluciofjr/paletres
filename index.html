@@ -90,7 +90,7 @@
           <header class="section__head">
             <p class="eyebrow">Escolha</p>
             <h2 id="escolha-title" tabindex="-1">Escolha sua paleta de 3 cores</h2>
-            <p class="section__lead">Comece do jeito que preferir: um exemplo pronto, os códigos que você já tem, uma imagem, uma harmonia do círculo cromático ou a Cor do Ano da Pantone. Dá para trocar de paleta aqui quando quiser.
+            <p class="section__lead">Comece do jeito que preferir: um exemplo pronto, os códigos que você já tem, uma imagem, uma harmonia do círculo cromático ou a Cor do Ano da Pantone.
               <button class="info-btn" type="button" data-info="hex">O que é HEX?</button></p>
             <div class="info-panel" id="info-hex" hidden>HEX é o "nome" de uma cor em código: 6 letras e números depois do #. Ex.: <code>#FF0000</code> é vermelho puro. Você não precisa decorar: nos exemplos, na imagem, nas harmonias e na Pantone, o Paletrês escolhe os códigos por você.
               <span class="info-panel__source">Fonte oficial: <a href="https://www.w3.org/TR/css-color-4/#hex-notation" target="_blank" rel="noopener noreferrer">W3C, CSS Color Module Level 4<span class="visually-hidden"> (abre em nova aba)</span></a></span></div>
@@ -98,45 +98,43 @@
 
           <p class="gate__restore" data-component="restore" hidden>Apagou sem querer?
             <button class="btn btn--ghost btn--sm" type="button" data-action="restore"><span data-icon="undo"></span>Recuperar minha paleta</button></p>
-          <p class="callout choose__ready" data-lock="content" hidden>Sua paleta está pronta. Troque por outra aqui quando quiser, ou <a href="#ajuste">vá para a seção Ajuste</a> para editar as cores e conferir o contraste.</p>
-
           <div class="choose" data-component="choose">
             <div class="choose__tabs" role="tablist" aria-label="Maneiras de começar">
                 <button class="choose__tab" type="button" role="tab" id="tab-exemplos" aria-controls="painel-exemplos" aria-selected="true">
-                  <span data-icon="sparkle"></span><span class="choose__name">Exemplos</span><span class="choose__desc">15 paletas prontas</span>
+                  <span data-icon="sparkle"></span><span class="choose__name">Exemplos</span><span class="choose__desc">Comece por aqui: 15 prontas</span>
                 </button>
                 <button class="choose__tab" type="button" role="tab" id="tab-sua-paleta" aria-controls="painel-sua-paleta" aria-selected="false">
-                  <span data-icon="edit"></span><span class="choose__name">Sua paleta</span><span class="choose__desc">Digite 3 códigos HEX</span>
+                  <span data-icon="edit"></span><span class="choose__name">Sua paleta</span><span class="choose__desc">Se você já tem os códigos</span>
                 </button>
                 <button class="choose__tab" type="button" role="tab" id="tab-imagem" aria-controls="painel-imagem" aria-selected="false">
                   <span data-icon="image"></span><span class="choose__name">Imagem</span><span class="choose__desc">De uma foto ou ilustração</span>
                 </button>
                 <button class="choose__tab" type="button" role="tab" id="tab-harmonias" aria-controls="painel-harmonias" aria-selected="false">
-                  <span data-icon="wand"></span><span class="choose__name">Harmonias</span><span class="choose__desc">Do círculo cromático</span>
+                  <span data-icon="wand"></span><span class="choose__name">Harmonias</span><span class="choose__desc">Combinações que funcionam</span>
                 </button>
                 <button class="choose__tab" type="button" role="tab" id="tab-pantone" aria-controls="painel-pantone" aria-selected="false">
                   <span data-icon="star"></span><span class="choose__name">Pantone</span><span class="choose__desc">Cor do Ano, 2000 a 2027</span>
                 </button>
             </div>
 
-            <div class="choose__panel" role="tabpanel" id="painel-exemplos" aria-labelledby="tab-exemplos" tabindex="0">
+            <div class="choose__panel" role="tabpanel" id="painel-exemplos" aria-labelledby="tab-exemplos">
               <h3>Exemplos prontos</h3>
               <p class="choose__lead">Paletas escolhidas no <a href="https://colorhunt.co" target="_blank" rel="noopener noreferrer">Color Hunt<span class="visually-hidden"> (abre em nova aba)</span></a>. De cada paleta de 4 cores, usamos as 3 com melhor contraste. Clique numa para começar, ou sorteie.</p>
               <div class="presets" data-component="presets"></div>
             </div>
 
-            <div class="choose__panel" role="tabpanel" id="painel-sua-paleta" aria-labelledby="tab-sua-paleta" tabindex="0" hidden>
+            <div class="choose__panel" role="tabpanel" id="painel-sua-paleta" aria-labelledby="tab-sua-paleta" hidden>
               <h3>Sua paleta</h3>
               <p class="choose__lead">Já tem as cores? Digite os 3 códigos HEX, com ou sem o #. Depois, na seção Ajuste, você confere o contraste.</p>
               <div data-component="hex-entry"></div>
             </div>
 
-            <div class="choose__panel" role="tabpanel" id="painel-imagem" aria-labelledby="tab-imagem" tabindex="0" hidden>
+            <div class="choose__panel" role="tabpanel" id="painel-imagem" aria-labelledby="tab-imagem" hidden>
               <!-- Paleta a partir de uma imagem (RF-35). -->
               <div class="image-palette" data-component="image-palette"></div>
             </div>
 
-            <div class="choose__panel" role="tabpanel" id="painel-harmonias" aria-labelledby="tab-harmonias" tabindex="0" hidden>
+            <div class="choose__panel" role="tabpanel" id="painel-harmonias" aria-labelledby="tab-harmonias" hidden>
               <h3>Harmonias do círculo cromático</h3>
               <p class="choose__lead">Siga as 3 etapas. A paleta nova fica num rascunho e só vira a sua no clique em "Usar esta paleta".
                 <button class="info-btn" type="button" data-info="harmonia">O que é harmonia?</button></p>
@@ -145,12 +143,13 @@
               <div class="harmony" data-component="harmony"></div>
             </div>
 
-            <div class="choose__panel" role="tabpanel" id="painel-pantone" aria-labelledby="tab-pantone" tabindex="0" hidden>
+            <div class="choose__panel" role="tabpanel" id="painel-pantone" aria-labelledby="tab-pantone" hidden>
               <h3>Cor do Ano Pantone</h3>
               <p class="choose__lead">Todo ano, a Pantone anuncia uma Cor do Ano. Escolha um ano entre 2000 e 2027: a cor dele vira a cor A da sua paleta, e o Paletrês sugere as outras duas com bom contraste (AAA ou AA).</p>
               <div data-component="pantone"></div>
             </div>
           </div>
+          <p class="callout choose__ready" data-lock="content" hidden>Sua paleta está pronta. Troque por outra aqui quando quiser, ou <a href="#ajuste-title">vá para a seção Ajuste</a> para editar as cores e conferir o contraste.</p>
         </div>
       </section>
 
@@ -166,9 +165,9 @@
               <span class="info-panel__source">Fonte oficial: <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener noreferrer">W3C, critério 1.4.3 da WCAG 2.2<span class="visually-hidden"> (abre em nova aba)</span></a></span></div>
           </header>
             <div class="locked-note" data-lock="notice">
-              <p class="locked-note__title">Escolha uma paleta primeiro</p>
+              <h3 class="locked-note__title">Escolha uma paleta primeiro</h3>
               <p>Aqui você vai editar cada cor, conferir as 3 combinações de contraste e ajustar Matiz, Saturação e Brilho.</p>
-              <a class="btn btn--primary" href="#escolha"><span data-icon="arrow-up"></span>Ir para Escolha</a>
+              <a class="btn btn--primary" href="#escolha-title"><span data-icon="arrow-up"></span>Ir para Escolha</a>
             </div>
           <div data-lock="content" hidden>
             <div class="toolbar" data-component="history" role="group" aria-label="Ações da paleta"></div>
@@ -197,9 +196,9 @@
               <span class="info-panel__source">Fonte: <a href="https://www.adobe.com/uk/creativecloud/design/discover/color-theory.html" target="_blank" rel="noopener noreferrer">Adobe, guia de teoria das cores<span class="visually-hidden"> (abre em nova aba)</span></a></span></div>
           </header>
             <div class="locked-note" data-lock="notice">
-              <p class="locked-note__title">Escolha uma paleta primeiro</p>
+              <h3 class="locked-note__title">Escolha uma paleta primeiro</h3>
               <p>Aqui você vai ver a paleta num site e num app, numa foto, como pessoas com daltonismo veem e em tons claros e escuros.</p>
-              <a class="btn btn--primary" href="#escolha"><span data-icon="arrow-up"></span>Ir para Escolha</a>
+              <a class="btn btn--primary" href="#escolha-title"><span data-icon="arrow-up"></span>Ir para Escolha</a>
             </div>
           <div data-lock="content" hidden>
             <div class="subsection" id="pratica">
@@ -237,9 +236,9 @@
             <p class="section__lead">Baixe a imagem da paleta, copie o código para o seu site ou mande o link para alguém.</p>
           </header>
             <div class="locked-note" data-lock="notice">
-              <p class="locked-note__title">Escolha uma paleta primeiro</p>
+              <h3 class="locked-note__title">Escolha uma paleta primeiro</h3>
               <p>Aqui você vai baixar a imagem da paleta, copiar o código CSS ou JSON e pegar o link para compartilhar.</p>
-              <a class="btn btn--primary" href="#escolha"><span data-icon="arrow-up"></span>Ir para Escolha</a>
+              <a class="btn btn--primary" href="#escolha-title"><span data-icon="arrow-up"></span>Ir para Escolha</a>
             </div>
           <div data-lock="content" hidden>
             <div data-component="export"></div>
@@ -256,7 +255,7 @@
       <section id="aprenda" class="section section--alt" aria-labelledby="aprenda-title">
         <div class="container">
           <header class="section__head">
-            <p class="eyebrow">Para entender</p>
+            <p class="eyebrow">Aprenda</p>
             <h2 id="aprenda-title">Aprenda em poucos minutos</h2>
             <p class="section__lead">Cada explicação traz o link da fonte oficial, para você conferir e se aprofundar.</p>
           </header>
@@ -362,9 +361,9 @@
               <p>Durante o ano todo, uma equipe de especialistas em cor de vários países observa o mundo: cinema e entretenimento, arte, moda e design, destinos de viagem, tecnologia, redes sociais, grandes eventos esportivos e o momento social e econômico. A cor escolhida precisa traduzir o "clima" do momento e aparecer em todas as áreas do design.</p>
               <p>O nome da cor também pesa na escolha. Em 2016 e em 2021, a Pantone escolheu duplas de cores. Em 2022, criou uma cor nova, a Very Peri.</p>
               <p><a class="btn btn--primary btn--sm learn__cta" href="https://www.pantone.com.br/artigos/cor-do-ano/como-a-pantone-seleciona-a-pantone-cor-do-ano/" target="_blank" rel="noopener noreferrer"><span data-icon="external"></span>Leia o artigo da Pantone<span class="visually-hidden"> (abre em nova aba)</span></a></p>
-              <p>No Paletrês, você parte da Cor do Ano em <a href="#escolha">Escolha → Pantone</a>.</p>
+              <p>No Paletrês, você parte da Cor do Ano em <a href="#painel-pantone">Escolha → Pantone</a>.</p>
               <p class="sources">Fonte oficial:
-                <a href="https://www.pantone.com.br/artigos/cor-do-ano/como-a-pantone-seleciona-a-pantone-cor-do-ano/" target="_blank" rel="noopener noreferrer">Pantone Brasil, entrevista com Laurie Pressman, vice-presidente do Pantone Color Institute<span class="visually-hidden"> (abre em nova aba)</span></a></p>
+                <a href="https://www.pantone.com/articles/color-of-the-year/what-is-color-of-the-year" target="_blank" rel="noopener noreferrer">Pantone, What is the Pantone Color of the Year<span class="visually-hidden"> (abre em nova aba)</span></a></p>
             </article>
             <article class="learn__item card zone-roxo learn__item--wide">
               <h3>Color grading no cinema</h3>

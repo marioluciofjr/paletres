@@ -84,3 +84,17 @@ Os valores de contrato do APCA saíram na v1.1.0, junto com o APCA (ADR-10).
 | "Tons claros e escuros" | `unit/tints.test.js` (rótulos) e `e2e/site.spec.js` |
 | Miniatura da imagem escolhida (nome acessível pela legenda; a de exemplo descrita) | `integration/image-panel.test.js` (5 testes) e `e2e/site.spec.js` |
 | Botão "Voltar ao Passo 1" (RF-36) | `integration/back-to-step.test.js` (6 testes, com a posição da seção simulada; não some com o foco dentro) e `e2e/site.spec.js` (6 testes: aparece, volta com foco e sem mudar o link, some antes de gerar, cabe a 320px, não esconde o elemento focado — WCAG 2.4.11 — e tem halo para o foco aparecer sobre o roxo) |
+
+## 9. Cobertura da v2.0.0
+
+| Mudança | Testes |
+| :--- | :--- |
+| Catálogo da Pantone (28 anos, links, duplas, artigo) | `contract/pantone.contract.test.js` |
+| Cor travada e paletas da Pantone (os 28 anos chegam ao AAA com a cor do ano intacta) | `unit/pantone.test.js` |
+| Porta única `usePalette`, sorteio de exemplo, fundo claro/escuro, rascunho que já nasce pronto | `integration/store.test.js` |
+| Avisos das seções, abas, Sua paleta, exemplos, Pantone, 60-30-10 e harmonias antes da 1ª paleta | `integration/escolha.test.js` |
+| O site real com as 5 seções, as 5 maneiras de começar, a Pantone e o Aprenda | `e2e/site.spec.js` |
+| Axe nas abas Sua paleta, Harmonias e Pantone, nos 2 temas | `e2e/a11y.spec.js` |
+| Correções das auditorias (foco em "Recuperar", anúncios sem sobreposição, descrição das abas, link que abre a aba Pantone, anúncio do ano com pausa, ordem da sugestão Pantone) | `integration/escolha.test.js` (6 testes) e `e2e/site.spec.js` |
+
+Testes da 1.x que mudaram de propósito na 2.0: a 1ª paleta não tem "antes" para desfazer (ADR-23); o aviso de "paleta aplicada" é único (evento `palette:chosen`); os testes do antigo `PaletteGate` viraram testes do `SectionLock` e do `HeroArt`.

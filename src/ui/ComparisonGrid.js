@@ -78,6 +78,8 @@ export class ComparisonGrid {
     // O STARTED chega logo depois da 1ª paleta: cancelamos o anúncio do resumo para o leitor
     // de tela não falar 3 vezes (aviso do início + foco no Passo 1 + resumo).
     this.#bus.on(StoreEvent.STARTED, () => clearTimeout(this.#liveTimer));
+    // v2.0.0: paleta escolhida na seção Escolha: o aviso único (toast) já fala; o resumo fica quieto (a11y-web M1).
+    this.#bus.on(StoreEvent.CHOSEN, () => clearTimeout(this.#liveTimer));
     this.#bus.on(StoreEvent.MESSAGE, (message) => {
       if (!this.#showMessage) return;
       this.#showMessage = false;

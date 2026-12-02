@@ -63,6 +63,11 @@
 | **k-means** | Algoritmo que separa itens em K grupos parecidos: cada item vai para o grupo de "centro" mais próximo, e cada centro vira a média do seu grupo, até ninguém trocar. No Paletrês, separa os pixels de uma imagem em grupos de cor. |
 | **Mosaico** | Os quadrados com as cores principais da imagem (até 6), no formato que muda com a quantidade: linha, grade 2 × 2, pirâmide de base 3 ou grade 2 × 3. Inspirado no "Criar mosaico de objetos" do Adobe Illustrator, mas montado pelas cores dominantes, não pela posição. |
 | **Vaga de destaque** | A 6ª peça do mosaico quando a imagem tem mais de 6 cores: vai para a cor mais viva que sobrou (ex.: uma flor vermelha num campo verde), em vez da 6ª maior área. |
+| **Pantone** | Empresa que trabalha com cor desde 1963 e criou um sistema de cores com códigos (ex.: PANTONE 14-4812). Designers usam o código para combinar a mesma cor com gráficas e fábricas. |
+| **Cor do Ano Pantone** | A cor que o Pantone Color Institute escolhe todo ano, desde 1999 (a 1ª foi a Cerulean, para 2000), para traduzir o "clima" do momento. |
+| **TCX** | Sufixo dos códigos Pantone de tecido de algodão ("Textile Cotton eXtended"). Por isso o HEX da tela é sempre aproximado. |
+| **Cor travada** | No Paletrês, a cor que nunca muda numa sugestão (a Cor do Ano). As outras se ajustam em volta dela. |
+| **Aba (tab)** | Botão que mostra um painel e esconde os outros. Na Escolha, cada aba é uma maneira de começar; as setas do teclado andam entre elas. |
 | **Clawd** | Mascote do Claude Code, em pixel art laranja. No rodapé, ele "fala" o crédito do projeto. |
 | **Color Hunt** | Site com paletas feitas por designers (colorhunt.co). É a fonte das 15 paletas prontas. |
 | **TDD** | *Test Driven Development*: escrever o teste antes do código. |

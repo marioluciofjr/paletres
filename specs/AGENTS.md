@@ -4,7 +4,7 @@
 
 ## Contexto em uma frase
 
-Site estático (Vite + JavaScript com classes) que compara 3 cores em 3 combinações de contraste (uma por par) e gera paletas por harmonia. O visual segue a marca Prazo Certo.
+Site estático (Vite + JavaScript com classes) que compara 3 cores em 3 combinações de contraste (uma por par). Desde a v2.0.0, a página tem 5 seções (Escolha, Ajuste, Compare, Exporte e Aprenda) e 5 maneiras de começar (exemplos, HEX, imagem, harmonias e Pantone). O visual segue a marca Prazo Certo.
 
 ## Comandos
 
@@ -26,7 +26,9 @@ Site estático (Vite + JavaScript com classes) que compara 3 cores em 3 combina�
 6. **Acessibilidade:** todo controle novo precisa de rótulo, foco visível, alvo de 44px ou mais e funcionar no teclado. Rode o subagente `a11y-web` ao mexer em `src/ui`.
 7. **Movimento:** anime **só `transform`/`translate`** (a marca proíbe opacidade) e respeite `prefers-reduced-motion`.
 8. **Specs vivas:** ao terminar uma tarefa, atualize [TASKS.md](TASKS.md) e [TRACEABILITY.md](TRACEABILITY.md) antes do commit.
-9. **Git:** commits pequenos, no formato de [WORKFLOW.md](WORKFLOW.md). Nunca faça push sem pedido do Mário.
+9. **Porta única (v2.0.0):** toda maneira nova de começar uma paleta entra por `PaletteStore.usePalette` (ADR-23). Não chame `setPalette` direto de um painel da Escolha.
+10. **Pantone:** nunca use o logotipo da Pantone nem as imagens da pasta `pantone/` (ficam fora do Git). Os HEX são aproximados e o aviso de marca acompanha o card (ADR-21).
+11. **Git:** commits pequenos, no formato de [WORKFLOW.md](WORKFLOW.md). Nunca faça push sem pedido do Mário.
 
 ## Limites
 

@@ -31,7 +31,10 @@ export class SectionLock {
 
   mount() {
     this.#doc.querySelector('[data-action="restore"]')?.addEventListener('click', () => {
-      if (this.#store.restore()) this.#toast.show(this.#store.state.message.text);
+      if (!this.#store.restore()) return;
+      this.#toast.show(this.#store.state.message.text);
+      // O botão some junto com o aviso: o foco vai para onde a paleta reaparece (auditoria a11y-web A1).
+      this.#doc.getElementById('ajuste-title')?.focus();
     });
     this.#bus.on(StoreEvent.STARTED, () => this.#render());
     // Toda paleta escolhida (a primeira ou uma troca) ganha o mesmo aviso, com o próximo passo.

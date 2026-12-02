@@ -98,7 +98,7 @@ class PaletresApp {
       }),
       new HeroArt({ root: this.#slot('hero-art'), store, bus }),
       // Escolha: as 5 maneiras de começar (RF-38), todas pela porta única PaletteStore.usePalette.
-      new ChooseTabs({ root: this.#slot('choose') }),
+      new ChooseTabs({ root: this.#slot('choose'), win: this.#win }),
       new PresetBar({ root: this.#slot('presets'), store }),
       new HexEntryForm({ root: this.#slot('hex-entry'), store }),
       new PantonePanel({ root: this.#slot('pantone'), store }),

@@ -57,10 +57,6 @@
   margin-bottom: var(--space-4);
 }
 
-.choose__ready {
-  margin-bottom: var(--space-6);
-}
-
 .choose__tabs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -367,4 +363,36 @@
 /* Harmonias antes da 1ª paleta: o aviso ocupa a coluna inteira (a grade é de 3 amostras). */
 .draft__swatches .draft__empty {
   grid-column: 1 / -1;
+}
+
+/* Auditoria a11y-web B5: o rádio escondido do chip fica "dentro" do rótulo (rolagem e leitor de tela). */
+.chip {
+  position: relative;
+}
+
+/* O aviso "Escolha uma paleta primeiro" agora é um título (h3). */
+.locked-note__title {
+  margin: 0;
+}
+
+/* A faixa "Sua paleta está pronta" fica logo abaixo das abas. */
+.choose__ready {
+  margin: var(--space-6) 0 0;
+}
+
+/* "Ver outras harmonias": a seta gira quando a lista abre (só transform, como pede a marca). */
+.pantone__chevron {
+  display: inline-block;
+  margin-left: var(--space-2);
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.pantone__more[open] .pantone__chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pantone__chevron {
+    transition: none;
+  }
 }

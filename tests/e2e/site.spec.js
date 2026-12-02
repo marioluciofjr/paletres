@@ -72,6 +72,7 @@ test.describe('Seções e começo (RF-37, RF-38)', () => {
     // Apagou sem querer? Dá para recuperar (auditoria UX A1).
     await page.getByRole('button', { name: 'Recuperar minha paleta' }).click();
     await expect(page.locator('#ajuste [data-lock="content"]')).toBeVisible();
+    await expect(page.locator('#ajuste-title')).toBeFocused(); // o botão some; o foco não se perde (a11y-web A1)
     await expect(hexInputs(page).nth(0)).toHaveValue('#230023');
     await expect(page).toHaveURL(/\?p=230023-f2f2f2-42ffff/);
     await page.getByRole('button', { name: 'Começar do zero' }).click();
@@ -654,5 +655,12 @@ test.describe('Aprenda → Pantone (RF-41)', () => {
     const how = page.locator('#aprenda .learn__item', { hasText: 'Como a Pantone escolhe a Cor do Ano' });
     await expect(how).toContainText('Cerulean');
     await expect(how.getByRole('link', { name: /Leia o artigo da Pantone/ })).toHaveAttribute('href', 'https://www.pantone.com.br/artigos/cor-do-ano/como-a-pantone-seleciona-a-pantone-cor-do-ano/');
+  });
+
+  test('"Escolha → Pantone" no Aprenda abre a aba Pantone (a11y-web B6)', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#aprenda a[href="#painel-pantone"]').click();
+    await expect(page.locator('#painel-pantone')).toBeVisible();
+    await expect(page.locator('#tab-pantone')).toBeFocused();
   });
 });

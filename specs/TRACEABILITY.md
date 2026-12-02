@@ -39,11 +39,18 @@
 | RF-34 Estrela no GitHub | T34 | `index.html` (`#sobre` → `.star-cta`), `src/styles/components.css` (`.sobre__grid`, `.star-cta`), `src/ui/Icons.js` (`star`) | `e2e/site.spec.js` | ✅ |
 | RF-35 Paleta a partir de uma imagem | T35 | `domain/color/Oklab.js`, `domain/image/*` (`ColorQuantizer`, `DominantColorPicker`, `ImagePaletteExtractor`, `MosaicLayout`, `PaletteSuggester`), `infra/ImageFileLoader.js`, `ui/SampleImage.js`, `ui/ImagePalettePanel.js` | `unit/image.test.js`, `integration/image-panel.test.js`, `e2e/site.spec.js`, `e2e/a11y.spec.js` (axe no painel, 2 temas) | ✅ |
 | RF-36 Botão "Voltar ao Passo 1" | T38 | `ui/BackToStepButton.js`, `index.html` (`[data-component="to-step1"]`), `src/styles/components.css` (`.to-step1`), `src/ui/Icons.js` (`arrow-up`) | `integration/back-to-step.test.js`, `e2e/site.spec.js` | ✅ |
+| RF-37 Seções da 2.0 | T43, T46 | `index.html`, `ui/SectionLock.js`, `src/styles/v2.css` | `integration/escolha.test.js`, `e2e/site.spec.js` ("Seções e começo") | ✅ |
+| RF-38 5 maneiras de começar | T42, T44 | `app/PaletteStore.js` (`usePalette`, `useRandomPreset`), `ui/ChooseTabs.js`, `ui/PresetBar.js`, `app/HarmonyWorkbench.js` | `integration/store.test.js`, `integration/escolha.test.js`, `e2e/site.spec.js`, `e2e/a11y.spec.js` (axe nas abas) | ✅ |
+| RF-39 Sua paleta | T44 | `ui/HexEntryForm.js` | `integration/escolha.test.js`, `e2e/site.spec.js` | ✅ |
+| RF-40 Pantone Cor do Ano | T41, T45 | `domain/pantone/PantoneCatalog.js`, `domain/image/PaletteSuggester.js` (`withFixed`), `app/PantonePaletteBuilder.js`, `ui/PantonePanel.js`, `ui/PantoneCard.js` | `contract/pantone.contract.test.js`, `unit/pantone.test.js`, `integration/escolha.test.js`, `e2e/site.spec.js` | ✅ |
+| RF-41 Aprenda → Pantone | T47 | `index.html` (`#aprenda`) | `e2e/site.spec.js` | ✅ |
+| RF-42 60-30-10 claro/escuro | T42, T46 | `domain/proportion/RoleAdvisor.js`, `app/PaletteStore.js` (`setBackground`), `ui/UsageMockupPanel.js` | `integration/store.test.js`, `integration/escolha.test.js`, `e2e/site.spec.js` | ✅ |
+| RF-43 "Voltar para Escolha" | T43 | `ui/BackToStepButton.js`, `index.html` | `e2e/site.spec.js` | ✅ |
 | RF-30 Passos 1 a 4 seguidos | T25 | `index.html` | `e2e/site.spec.js` | ✅ |
 | RNF-01 WCAG 2.2 AA na interface | T03, T14, T16 | todo `ui/` | `e2e/a11y.spec.js` + 2 ciclos de auditoria | ✅ |
 | RNF-02 Identidade Prazo Certo | T10, T16 | `styles/*` | auditor UX (2 ciclos, aprovado) | ✅ |
 | RNF-03 Site estático | T01, T17 | `vite.config.js` | `npm run build` + `vite preview` | ✅ |
 | RNF-04 OOP e camadas | todas | `src/**` | revisão de código + lint | ✅ |
-| RNF-06 TDD | todas | — | `tests/**` (279 Vitest + 69 Playwright na v1.2.0) | ✅ |
+| RNF-06 TDD | todas | — | `tests/**` (390 Vitest + 85 Playwright na v2.0.0) | ✅ |
 | RNF-09 Didático para não designers | T11–T13, T16 | `ui/*`, textos | e2e + auditor UX (aprovado) | ✅ |
 | RNF-07 Movimento reduzido | T10, T24 | `ui/ParallaxScene.js` | `e2e/site.spec.js` | ✅ |

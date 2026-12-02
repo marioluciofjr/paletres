@@ -68,14 +68,16 @@ Legenda: ✅ concluída · 🔄 em andamento · ⏳ pendente
 | T45 | Escolha → Pantone: `PantonePanel` + `PantoneCard` | RF-40 | Claude | ⏳ |
 | T46 | Ajuste (comparações antes do HSB) e Compare (60-30-10 claro/escuro + color grading + daltonismo + tons) | RF-37, RF-42 | Claude | ⏳ |
 | T47 | Aprenda: Quem é a Pantone e Como a Pantone escolhe a Cor do Ano | RF-41 | Claude | ⏳ |
-| T48 | Testes e2e da nova estrutura, axe nos 2 temas e auditorias (a11y-web e UX) | RNF-01, RNF-06 | Claude | ⏳ |
-| T49 | README, CHANGELOG e versão 2.0.0 | RNF-03 | Claude | ⏳ |
+| T48 | Testes e2e da nova estrutura, axe nos 2 temas e auditorias: a11y-web (1 achado alto, foco perdido em "Recuperar minha paleta", corrigido; 3 médios e 6 baixos corrigidos) e UX (aprovado; itens aplicados, exceto os que contrariam decisões do Mário: numerar as seções, renomear "Sua paleta" e juntar os 2 cards da Pantone) | RNF-01, RNF-06 | Claude | ✅ |
+| T49 | README, CHANGELOG e versão 2.0.0 | RNF-03 | Claude | ✅ |
 
 ## Próximo passo
 
 v1.1.0 concluída (T18–T34) e publicada: código em https://github.com/marioluciofjr/paletres (público) e site em https://paletres.prazocerto.me.
 
-v1.2.0 (T35–T38): paleta a partir de uma imagem e "Tons claros e escuros", com commit local. Próximo: teste manual do Mário e, com o aval dele, push (a Vercel publica sozinha).
+v1.2.0 (T35–T38): publicada em 27/11/2026.
+
+v2.0.0 (T40–T49): seções Escolha, Ajuste, Compare, Exporte e Aprenda + Pantone Cor do Ano, com commit local. Próximo: teste manual do Mário e, com o aval dele, push (a Vercel publica sozinha).
 
 ## Backlog (fora da v1)
 

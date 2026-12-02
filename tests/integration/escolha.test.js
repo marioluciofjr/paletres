@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Integração da v2.0.0: seções com aviso (RF-37), as 5 maneiras de começar (RF-38 a RF-40) e o 60-30-10 claro/escuro (RF-42).
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { EventBus } from '../../src/app/EventBus.js';
 import { PaletteStore } from '../../src/app/PaletteStore.js';
 import { HarmonyWorkbench } from '../../src/app/HarmonyWorkbench.js';
@@ -14,6 +14,7 @@ import { PresetBar } from '../../src/ui/PresetBar.js';
 import { PantonePanel } from '../../src/ui/PantonePanel.js';
 import { UsageMockupPanel } from '../../src/ui/UsageMockupPanel.js';
 import { HarmonyPanel } from '../../src/ui/HarmonyPanel.js';
+import { ComparisonGrid } from '../../src/ui/ComparisonGrid.js';
 
 const fakeToast = () => ({ messages: [], show(t) { this.messages.push(t); } });
 const type = (input, value) => {
@@ -290,5 +291,97 @@ describe('HarmonyPanel antes da primeira paleta (RF-38)', () => {
     expect(root.innerHTML).not.toContain('#230023');
     root.querySelector('[data-action="apply-draft"]').click();
     expect(store.state.started).toBe(true);
+  });
+});
+
+describe('Correções das auditorias da v2.0.0', () => {
+  it('a11y A1: "Recuperar minha paleta" leva o foco ao título do Ajuste (o botão some, o foco não pode se perder)', () => {
+    document.body.innerHTML = `
+      <section id="escolha"><h2 id="escolha-title" tabindex="-1">Escolha</h2>
+        <p data-component="restore" hidden><button data-action="restore">Recuperar</button></p></section>
+      <section id="ajuste"><h2 id="ajuste-title" tabindex="-1">Ajuste</h2></section>`;
+    new SectionLock({ doc: document, win: window, store, bus, toast }).mount();
+    store.usePalette(Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']));
+    store.reset();
+    const button = document.querySelector('[data-action="restore"]');
+    button.focus();
+    button.click();
+    expect(document.activeElement.id).toBe('ajuste-title');
+  });
+
+  it('a11y M1: trocar de paleta não faz o resumo das comparações falar junto com o aviso', () => {
+    vi.useFakeTimers();
+    try {
+      store.usePalette(Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']));
+      const root = document.createElement('div');
+      document.body.append(root);
+      new ComparisonGrid({ root, store, bus }).mount();
+      store.usePalette(Palette.fromHexes(['#000000', '#FFFFFF', '#FF0000']));
+      vi.advanceTimersByTime(1000);
+      expect(root.querySelector('[aria-live]').textContent).toBe('');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  const tabsPage = () => {
+    document.body.innerHTML = `<div data-component="choose">
+      <div role="tablist" aria-label="Maneiras de começar">
+        <button role="tab" id="tab-exemplos" aria-controls="painel-exemplos" aria-selected="true">Exemplos <span class="choose__desc">15 prontas</span></button>
+        <button role="tab" id="tab-pantone" aria-controls="painel-pantone" aria-selected="false">Pantone <span class="choose__desc">Cor do Ano</span></button>
+      </div>
+      <div role="tabpanel" id="painel-exemplos" aria-labelledby="tab-exemplos">a</div>
+      <div role="tabpanel" id="painel-pantone" aria-labelledby="tab-pantone" hidden>b</div>
+    </div>`;
+    new ChooseTabs({ root: document.querySelector('[data-component="choose"]'), win: window }).mount();
+  };
+
+  it('a11y B1: a descrição da aba vira descrição (não nome) e os painéis não criam parada de Tab vazia', () => {
+    tabsPage();
+    const tab = document.getElementById('tab-pantone');
+    const desc = document.getElementById(tab.getAttribute('aria-describedby'));
+    expect(desc.textContent).toBe('Cor do Ano');
+    expect(desc.getAttribute('aria-hidden')).toBe('true');
+    expect(document.getElementById('painel-pantone').hasAttribute('tabindex')).toBe(false);
+  });
+
+  it('a11y B6: um link para #painel-pantone abre a aba Pantone e leva o foco a ela', () => {
+    tabsPage();
+    window.location.hash = '#painel-pantone';
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(document.getElementById('painel-pantone').hidden).toBe(false);
+    expect(document.activeElement.id).toBe('tab-pantone');
+    window.location.hash = '';
+  });
+
+  it('a11y B4: trocar o ano da Pantone é anunciado, com uma pausa (as setas no seletor não falam a cada ano)', () => {
+    vi.useFakeTimers();
+    try {
+      const root = document.createElement('div');
+      document.body.append(root);
+      new PantonePanel({ root, store }).mount();
+      const select = root.querySelector('select');
+      const live = root.querySelector('[role="status"]');
+      select.value = '2024';
+      select.dispatchEvent(new Event('change'));
+      select.value = '2025';
+      select.dispatchEvent(new Event('change'));
+      expect(live.textContent).toBe('');
+      vi.advanceTimersByTime(700);
+      expect(live.textContent).toMatch(/2025, Mocha Mousse/);
+      expect(live.textContent).toMatch(/AAA/);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('UX 4: na Pantone, "Usar esta paleta" vem logo depois das cores, antes do texto técnico', () => {
+    const root = document.createElement('div');
+    document.body.append(root);
+    new PantonePanel({ root, store }).mount();
+    const box = root.querySelector('.pantone__suggestion');
+    const order = [...box.children].map((el) => el.className || el.tagName);
+    expect(order.indexOf('image-suggestion__list')).toBeLessThan(order.findIndex((c) => String(c).includes('btn')));
+    expect(order.findIndex((c) => String(c).includes('btn'))).toBeLessThan(order.indexOf('image-suggestion__message'));
   });
 });

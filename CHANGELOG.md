@@ -3,6 +3,25 @@
 Todas as mudanças importantes do Paletrês ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.0.0] - 2026-12-02
+
+Versão maior porque a página mudou de estrutura: os "passos" viraram seções e o botão "Gerar paleta" deu lugar a 5 maneiras de começar. Os links compartilhados (`?p=`) continuam funcionando.
+
+### Adicionado
+
+- **Seções Escolha, Ajuste, Compare, Exporte e Aprenda**, todas visíveis desde o início. Sem paleta, Ajuste, Compare e Exporte mostram o aviso "Escolha uma paleta primeiro".
+- **5 maneiras de começar** (seção Escolha, em abas): Exemplos (com "Sortear um exemplo"), Sua paleta (3 códigos HEX, com ou sem #), Imagem, Harmonias e **Pantone**.
+- **Pantone Cor do Ano** (2000 a 2027): a cor do ano vira a cor A, sem mudar, e o Paletrês sugere as outras duas com contraste AAA (os 28 anos chegam ao AAA). "Ver outras harmonias" mostra a versão de cada harmonia. O card da cor é recriado no site, sem o logotipo da Pantone, com os links oficiais do ano.
+- **Aprenda:** "Quem é a Pantone (e por que importa para designers)" e "Como a Pantone escolhe a Cor do Ano", com o artigo da Pantone.
+- **60-30-10 com fundo claro ou escuro** (seção Compare), sem perder os seletores manuais de papel.
+
+### Alterado
+
+- As 3 comparações de contraste abrem a seção Ajuste, antes de Matiz, Saturação e Brilho.
+- O botão fixo "Voltar ao Passo 1" virou **"Voltar para Escolha"**.
+- O "Gerar paleta" aleatório virou "Sortear um exemplo" (Escolha → Exemplos), e o "Sortear paleta" saiu da barra do Ajuste.
+- Um só aviso de "paleta aplicada" para as 5 maneiras de começar.
+
 ## [1.2.0] - 2026-11-27
 
 ### Adicionado

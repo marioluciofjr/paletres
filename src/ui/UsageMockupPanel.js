@@ -68,9 +68,11 @@ export class UsageMockupPanel {
     this.#suggestion = Dom.el('p', { class: 'callout' });
     this.#live = Dom.el('p', { class: 'visually-hidden', 'aria-live': 'polite' });
     const name = Dom.uid('fundo');
-    const background = Dom.el('fieldset', { class: 'chip-group' }, [
+    const hintId = Dom.uid('fundo-dica');
+    // A dica fica ligada ao grupo: o leitor de tela lê junto com a legenda (a11y-web B5).
+    const background = Dom.el('fieldset', { class: 'chip-group', 'aria-describedby': hintId }, [
       Dom.el('legend', { text: 'Fundo do 60-30-10' }),
-      Dom.el('p', { class: 'field__label', text: 'Claro: a cor mais clara da paleta vai para o fundo. Escuro: a mais escura.' }),
+      Dom.el('p', { id: hintId, class: 'field__label', text: 'Claro: a cor mais clara da paleta vai para o fundo. Escuro: a mais escura.' }),
       Dom.el('div', { class: 'chips' }, BACKGROUNDS.map(([mode, label]) => {
         const input = Dom.el('input', { type: 'radio', name, value: mode, on: { change: () => this.#store.setBackground(mode) } });
         this.#backgrounds.push(input);
@@ -104,6 +106,8 @@ export class UsageMockupPanel {
     const render = () => this.#render();
     this.#bus.on(StoreEvent.PALETTE, render);
     this.#bus.on(StoreEvent.SETTINGS, render);
+    // v2.0.0: paleta nova vinda da Escolha: o toast já avisa; "Papéis atualizados" não fala junto (a11y-web M1).
+    this.#bus.on(StoreEvent.CHOSEN, () => clearTimeout(this.#liveTimer));
     this.#render();
   }
 

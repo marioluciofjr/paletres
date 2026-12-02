@@ -13,3 +13,6 @@ ajustes.md
 # Configurações locais do Claude Code (só desta máquina)
 .claude/settings.local.json
 .ignore
+
+# Cards oficiais da Pantone (marca registrada): só referência local, nunca no GitHub (ADR-21).
+pantone/

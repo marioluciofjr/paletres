@@ -56,6 +56,21 @@ Legenda: ✅ concluída · 🔄 em andamento · ⏳ pendente
 | T28 | Licença Apache-2.0 (LICENSE + NOTICE), versão 1.1.0, CHANGELOG e README de portfólio | RNF-03 | Claude | ✅ |
 | T29 | Auditorias da v1.1.0 (a11y-web, acessibilidade em 2 ciclos, UX, motion e casos extremos) e correções | RNF-01, RNF-09 | Claude | ✅ |
 
+### v2.0.0 (seções Escolha, Ajuste, Compare, Exporte e Aprenda + Pantone Cor do Ano)
+
+| # | Tarefa | Requisitos | Responsável | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| T40 | Specs da 2.0 (PRD RF-37 a RF-43, ADR-20 a ADR-23, ordem das seções no DESIGN) | todos | Claude | ✅ |
+| T41 | Domínio Pantone: `PantoneCatalog` (28 anos, links conferidos) e cor travada no `PaletteSuggester` + `PantonePaletteBuilder` | RF-40, ADR-21, ADR-22 | Claude | ⏳ |
+| T42 | Estado: `PaletteStore.usePalette` (toda maneira de começar) e papéis por fundo claro/escuro | RF-38, RF-42, ADR-23 | Claude | ⏳ |
+| T43 | Página em 5 seções, menu, início, aviso "Escolha uma paleta primeiro" (`SectionLock`) e "Voltar para Escolha" | RF-37, RF-43, ADR-20 | Claude | ⏳ |
+| T44 | Escolha: abas (`ChooseTabs`), Exemplos + sortear, Sua paleta (`HexEntryForm`), Imagem e Harmonias movidas | RF-38, RF-39 | Claude | ⏳ |
+| T45 | Escolha → Pantone: `PantonePanel` + `PantoneCard` | RF-40 | Claude | ⏳ |
+| T46 | Ajuste (comparações antes do HSB) e Compare (60-30-10 claro/escuro + color grading + daltonismo + tons) | RF-37, RF-42 | Claude | ⏳ |
+| T47 | Aprenda: Quem é a Pantone e Como a Pantone escolhe a Cor do Ano | RF-41 | Claude | ⏳ |
+| T48 | Testes e2e da nova estrutura, axe nos 2 temas e auditorias (a11y-web e UX) | RNF-01, RNF-06 | Claude | ⏳ |
+| T49 | README, CHANGELOG e versão 2.0.0 | RNF-03 | Claude | ⏳ |
+
 ## Próximo passo
 
 v1.1.0 concluída (T18–T34) e publicada: código em https://github.com/marioluciofjr/paletres (público) e site em https://paletres.prazocerto.me.

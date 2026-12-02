@@ -125,7 +125,7 @@ export class ComparisonGrid {
         [Icons.svg(BADGE_ICON[level]), `${name}: ${level}`]);
     }));
     return Dom.el('li', { class: 'cmp card zone-roxo' }, [
-      Dom.el('h3', { class: 'cmp__title', text: `Cores ${c.first.label} e ${c.second.label}` }),
+      Dom.el('h4', { class: 'cmp__title', text: `Cores ${c.first.label} e ${c.second.label}` }),
       previews,
       Dom.el('div', { class: 'cmp__verdict' }, [
         Icons.svg(v.icon),

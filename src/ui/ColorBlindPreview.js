@@ -53,7 +53,7 @@ export class ColorBlindPreview {
     const best = this.#comparator.compare(palette).reduce((max, c) => (c.ratio > max.ratio ? c : max));
     const verdict = this.#verdict.of(best.ratio);
     return Dom.el('li', { class: 'vision__row card zone-roxo' }, [
-      Dom.el('div', {}, [Dom.el('h3', { text: name }), Dom.el('p', { text: description })]),
+      Dom.el('div', {}, [Dom.el('h4', { text: name }), Dom.el('p', { text: description })]),
       Dom.el('div', { class: 'vision__swatches', role: 'img', 'aria-label': `Cores simuladas: ${palette.hexes.join(', ')}` },
         palette.colors.map((c) => Dom.el('span', { class: 'vision__swatch frame', style: { background: c.hex } }))),
       Dom.el('p', { class: 'vision__worst' }, [

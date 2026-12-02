@@ -16,8 +16,15 @@ import { Role } from '../domain/proportion/RoleAdvisor.js';
 import { Palette } from '../domain/palette/Palette.js';
 import { PlainVerdict } from '../domain/contrast/PlainVerdict.js';
 import { NumberFormat } from '../domain/format/NumberFormat.js';
-import { StoreEvent } from '../app/PaletteStore.js';
+import { StoreEvent, RolesMode } from '../app/PaletteStore.js';
 import { Dom } from './Dom.js';
+
+/** v2.0.0 (RF-42): de onde vem o fundo do 60-30-10. Os seletores manuais continuam embaixo. */
+const BACKGROUNDS = Object.freeze([
+  [RolesMode.AUTO, 'Sugestão do Paletrês'],
+  [RolesMode.LIGHT, 'Fundo claro'],
+  [RolesMode.DARK, 'Fundo escuro'],
+]);
 
 const ROLES = Object.freeze([
   [Role.DOMINANT, 'Dominante (fundo)'],
@@ -30,6 +37,7 @@ export class UsageMockupPanel {
   #store;
   #bus;
   #verdict;
+  #backgrounds = [];
   #selects = {};
   #suggestion;
   #shareBar;
@@ -59,12 +67,19 @@ export class UsageMockupPanel {
     // Texto visível, sem região viva: quem anuncia é o #live, com pausa e só quando os papéis mudam.
     this.#suggestion = Dom.el('p', { class: 'callout' });
     this.#live = Dom.el('p', { class: 'visually-hidden', 'aria-live': 'polite' });
+    const name = Dom.uid('fundo');
+    const background = Dom.el('fieldset', { class: 'chip-group' }, [
+      Dom.el('legend', { text: 'Fundo do 60-30-10' }),
+      Dom.el('p', { class: 'field__label', text: 'Claro: a cor mais clara da paleta vai para o fundo. Escuro: a mais escura.' }),
+      Dom.el('div', { class: 'chips' }, BACKGROUNDS.map(([mode, label]) => {
+        const input = Dom.el('input', { type: 'radio', name, value: mode, on: { change: () => this.#store.setBackground(mode) } });
+        this.#backgrounds.push(input);
+        return Dom.el('label', { class: 'chip' }, [input, Dom.el('span', { text: label })]);
+      })),
+    ]);
     const roles = Dom.el('fieldset', { class: 'chip-group' }, [
-      Dom.el('legend', { text: 'Quem faz o quê' }),
-      Dom.el('div', { class: 'roles' }, [
-        ...roleFields,
-        Dom.el('button', { type: 'button', class: 'btn btn--ghost btn--sm roles__reset', 'data-action': 'reset-roles', on: { click: () => this.#store.resetRoles() } }, 'Usar a sugestão do Paletrês'),
-      ]),
+      Dom.el('legend', { text: 'Ou escolha à mão quem faz o quê' }),
+      Dom.el('div', { class: 'roles' }, roleFields),
     ]);
 
     this.#shareBar = Dom.el('div', { class: 'share-bar frame', role: 'img' });
@@ -74,7 +89,7 @@ export class UsageMockupPanel {
     this.#legend = Dom.el('ul', { class: 'mock-legend' });
 
     Dom.replace(this.#root, [
-      Dom.el('div', { class: 'mock-controls' }, [roles]),
+      Dom.el('div', { class: 'mock-controls' }, [background, roles]),
       this.#suggestion,
       this.#live,
       this.#shareBar,
@@ -103,15 +118,20 @@ export class UsageMockupPanel {
   }
 
   #render() {
-    const { palette, roles, rolesAuto } = this.#store.state;
+    const { palette, roles, rolesMode } = this.#store.state;
     const proportion = UsageProportion.RULE;
     const d = this.#store.describeRoles();
 
     for (const [role] of ROLES) this.#selects[role].value = String(roles[role]);
+    // No modo manual, nenhuma das 3 opções de fundo fica marcada.
+    for (const input of this.#backgrounds) input.checked = input.value === rolesMode;
 
-    this.#suggestion.textContent = rolesAuto
-      ? `Sugestão do Paletrês: ${this.#store.roleSuggestion().message}`
-      : 'Você escolheu os papéis à mão. Clique em "Usar a sugestão do Paletrês" para voltar.';
+    this.#suggestion.textContent = {
+      [RolesMode.AUTO]: `Sugestão do Paletrês: ${this.#store.roleSuggestion().message}`,
+      [RolesMode.LIGHT]: 'Fundo claro: a cor mais clara da paleta ficou no fundo. Os outros papéis seguem a sugestão do Paletrês.',
+      [RolesMode.DARK]: 'Fundo escuro: a cor mais escura da paleta ficou no fundo. Os outros papéis seguem a sugestão do Paletrês.',
+      [RolesMode.MANUAL]: 'Você escolheu os papéis à mão. Para voltar, marque uma das opções de fundo acima.',
+    }[rolesMode];
 
     this.#announceRoles(roles);
     this.#renderShareBar(palette, roles, proportion);

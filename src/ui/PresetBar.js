@@ -1,7 +1,12 @@
 /**
- * PresetBar — "Comece por aqui": paletas prontas com um clique, como os modelos do Canva (RF-19).
+ * PresetBar — Escolha → Exemplos: as paletas prontas do Color Hunt com um clique (RF-19, RF-38).
+ *
+ * v2.0.0: os exemplos são uma das 5 maneiras de começar. Por isso entram pela porta única
+ * (PaletteStore.applyPreset → usePalette), e há o botão "Sortear um exemplo" (o antigo
+ * "Gerar paleta" aleatório virou isto).
  */
 import { Dom } from './Dom.js';
+import { Icons } from './Icons.js';
 
 export class PresetBar {
   #root;
@@ -18,7 +23,7 @@ export class PresetBar {
         type: 'button',
         class: 'btn btn--ghost preset',
         'data-preset': preset.id,
-        'aria-label': `Aplicar a paleta ${preset.name}: ${preset.hexes.join(', ')}`,
+        'aria-label': `Usar a paleta ${preset.name}: ${preset.hexes.join(', ')}`,
         title: preset.description,
         on: { click: () => this.#store.applyPreset(preset.id) },
       }, [
@@ -27,8 +32,15 @@ export class PresetBar {
         preset.name,
       ]),
     );
-    Dom.replace(this.#root, [Dom.el('span', { class: 'presets__label', text: 'Comece por aqui:' }), ...buttons]);
-    this.#root.setAttribute('role', 'group');
-    this.#root.setAttribute('aria-label', 'Paletas prontas');
+    const random = Dom.el('button', {
+      type: 'button',
+      class: 'btn btn--primary preset__random',
+      'data-action': 'random-preset',
+      on: { click: () => this.#store.useRandomPreset() },
+    }, [Icons.svg('shuffle'), 'Sortear um exemplo']);
+    Dom.replace(this.#root, [
+      Dom.el('div', { class: 'presets__list', role: 'group', 'aria-label': 'Paletas prontas' }, buttons),
+      random,
+    ]);
   }
 }

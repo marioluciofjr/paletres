@@ -33,7 +33,6 @@ export class ImagePalettePanel {
   #root;
   #store;
   #bus;
-  #toast;
   #loader;
   #extractor;
   #suggester;
@@ -55,11 +54,10 @@ export class ImagePalettePanel {
   #suggestion = null;
 
   /** `sample`: a imagem de exemplo (desenho + descrição). Nos testes, entra um dublê sem canvas. */
-  constructor({ root, store, bus, toast, loader = new ImageFileLoader(), extractor = new ImagePaletteExtractor(), suggester = new PaletteSuggester(), sample = SampleImage }) {
+  constructor({ root, store, bus, loader = new ImageFileLoader(), extractor = new ImagePaletteExtractor(), suggester = new PaletteSuggester(), sample = SampleImage }) {
     this.#root = root;
     this.#store = store;
     this.#bus = bus;
-    this.#toast = toast;
     this.#loader = loader;
     this.#extractor = extractor;
     this.#suggester = suggester;
@@ -111,10 +109,9 @@ export class ImagePalettePanel {
     ]);
 
     Dom.replace(this.#root, [
-      Dom.el('p', { class: 'eyebrow' }, [Dom.el('span', { class: 'tag-new', text: 'Cria uma paleta nova' })]),
       Dom.el('h3', { text: 'Paleta a partir de uma imagem' }),
       Dom.el('p', { class: 'grading__lead', text: 'Envie uma foto, uma ilustração ou um print. O Paletrês acha as cores principais (até 6), mostra num mosaico e sugere o melhor trio, tentando primeiro o contraste AAA e, se não der, o AA.' }),
-      Dom.el('p', { class: 'callout callout--note' }, ['A sua paleta só muda quando você clica em ', Dom.el('strong', { text: 'Usar esta paleta' }), '. E o botão Desfazer (no Passo 1) traz a anterior de volta.']),
+      Dom.el('p', { class: 'callout callout--note' }, ['A paleta só muda quando você clica em ', Dom.el('strong', { text: 'Usar esta paleta' }), '. Se já houver uma, o botão Desfazer (na seção Ajuste) traz a anterior de volta.']),
       Dom.el('div', { class: 'grading__layout' }, [controls, this.#result]),
     ]);
     this.#renderEmpty();
@@ -283,8 +280,14 @@ export class ImagePalettePanel {
   #apply() {
     const s = this.#suggestion;
     if (!s?.ok) return;
-    this.#store.setPalette(s.palette, { message: { kind: 'success', text: `Paleta da imagem aplicada (${s.level}). ${s.message}` } });
-    this.#toast.show('Paleta da imagem aplicada. Para voltar à anterior, use Desfazer no Passo 1.');
+    // Porta única (ADR-23): o aviso de "paleta aplicada" vem do SectionLock, igual nas 5 maneiras.
+    const first = !this.#store.state.started;
+    this.#store.usePalette(s.palette, {
+      kind: 'success',
+      text: first
+        ? `Paleta da imagem aplicada (contraste ${s.level}). Agora ajuste e confira na seção Ajuste.`
+        : `Paleta da imagem aplicada (contraste ${s.level}). Para voltar à anterior, use Desfazer na seção Ajuste.`,
+    });
   }
 
   #clear() {

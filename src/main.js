@@ -8,6 +8,7 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
+import './styles/v2.css';
 
 import { EventBus } from './app/EventBus.js';
 import { PaletteStore, StoreEvent } from './app/PaletteStore.js';
@@ -25,7 +26,10 @@ import { InfoTips } from './ui/InfoTips.js';
 import { ThemeToggle } from './ui/ThemeToggle.js';
 import { SiteMenu } from './ui/SiteMenu.js';
 import { ParallaxScene } from './ui/ParallaxScene.js';
-import { PaletteGate } from './ui/PaletteGate.js';
+import { SectionLock } from './ui/SectionLock.js';
+import { ChooseTabs } from './ui/ChooseTabs.js';
+import { HexEntryForm } from './ui/HexEntryForm.js';
+import { PantonePanel } from './ui/PantonePanel.js';
 import { HeroArt } from './ui/HeroArt.js';
 import { PresetBar } from './ui/PresetBar.js';
 import { HistoryToolbar } from './ui/HistoryToolbar.js';
@@ -59,7 +63,7 @@ class PaletresApp {
     const bus = new EventBus();
     const codec = new UrlStateCodec(this.#win);
     // Se a URL trouxer uma paleta (link compartilhado), começamos por ela e o site já abre liberado.
-    // Sem paleta no link, o site abre vazio até a pessoa clicar em "Gerar paleta" (RF-25).
+    // Sem paleta no link, as seções aparecem com o aviso "Escolha uma paleta primeiro" (RF-37).
     const store = PaletteStore.create({ bus, initialPalette: codec.read() ?? undefined });
     const clipboard = new ClipboardService(this.#win.navigator, this.#doc);
     const storage = new PreferenceStorage(this.#win.localStorage);
@@ -67,11 +71,11 @@ class PaletresApp {
     // Um carregador de imagem só, com as mesmas regras para o color grading e a paleta da imagem.
     const imageLoader = new ImageFileLoader(this.#win);
     const toast = new Toast({ root: this.#slot('toast') });
-    // Rascunho da seção de harmonias: gera paletas novas sem mexer na da pessoa (RF-26).
+    // Rascunho das harmonias (Escolha → Harmonias): gera paletas novas sem mexer na da pessoa (RF-26).
     const bench = HarmonyWorkbench.create({ store, bus });
 
     // Toda mudança de paleta vai para a URL: o link está sempre pronto para compartilhar.
-    // (Só depois de começar: antes de "Gerar paleta", e depois de "Começar do zero", o endereço fica limpo.)
+    // (Só depois de começar: antes da primeira paleta, e depois de "Começar do zero", o endereço fica limpo.)
     bus.on(StoreEvent.PALETTE, ({ palette, started }) => { if (started) codec.write(palette); });
     bus.on(StoreEvent.RESET, () => codec.clear());
     // Link no formato antigo (#rrggbb-rrggbb-rrggbb) colado na mesma aba: aplicamos.
@@ -85,22 +89,26 @@ class PaletresApp {
       new ThemeToggle({ button: this.#slot('theme-toggle'), storage }),
       new SiteMenu({ header: this.#slot('header') }),
       new ParallaxScene({ scene: this.#slot('hero'), stage: this.#slot('hero-art'), win: this.#win }),
-      new PaletteGate({ doc: this.#doc, win: this.#win, store, bus, toast }),
+      new SectionLock({ doc: this.#doc, win: this.#win, store, bus, toast }),
       new BackToStepButton({
         button: this.#slot('to-step1'),
-        target: this.#doc.getElementById('paleta'),
-        focusTarget: this.#doc.getElementById('paleta-title'),
+        target: this.#doc.getElementById('escolha'),
+        focusTarget: this.#doc.getElementById('escolha-title'),
         win: this.#win,
       }),
       new HeroArt({ root: this.#slot('hero-art'), store, bus }),
+      // Escolha: as 5 maneiras de começar (RF-38), todas pela porta única PaletteStore.usePalette.
+      new ChooseTabs({ root: this.#slot('choose') }),
       new PresetBar({ root: this.#slot('presets'), store }),
+      new HexEntryForm({ root: this.#slot('hex-entry'), store }),
+      new PantonePanel({ root: this.#slot('pantone'), store }),
       new HistoryToolbar({ root: this.#slot('history'), store, bus, doc: this.#doc, toast }),
       new ColorSlots({ root: this.#slot('slots'), store, bus, clipboard, toast }),
       new HsbSliderPanel({ root: this.#slot('hsb'), store, bus }),
       new ComparisonGrid({ root: this.#slot('comparisons'), store, bus }),
       new HarmonyPanel({ root: this.#slot('harmony'), store, bench, bus }),
       new UsageMockupPanel({ root: this.#slot('mockups'), store, bus }),
-      new ImagePalettePanel({ root: this.#slot('image-palette'), store, bus, toast, loader: imageLoader }),
+      new ImagePalettePanel({ root: this.#slot('image-palette'), store, bus, loader: imageLoader }),
       new ColorGradingPanel({ root: this.#slot('grading'), store, bus, toast, downloader, win: this.#win, loader: imageLoader }),
       new TintShadeTable({ root: this.#slot('tints'), store, bus, clipboard, toast }),
       new ColorBlindPreview({ root: this.#slot('vision'), store, bus }),
@@ -114,8 +122,8 @@ class PaletresApp {
     Icons.hydrate(this.#doc);
     new InfoTips({ root: this.#doc }).mount();
     // Link com paleta quebrada (ex.: 2 ou 4 cores): avisamos e o site abre vazio, como na primeira visita.
-    if (codec.hasInvalid()) toast.show('O link tinha uma paleta inválida. Clique em "Gerar paleta" para começar.');
-    // Só gravamos a paleta na URL depois que ela existe de verdade (link compartilhado ou "Gerar paleta").
+    if (codec.hasInvalid()) toast.show('O link tinha uma paleta inválida. Escolha uma paleta na seção Escolha para começar.');
+    // Só gravamos a paleta na URL depois que ela existe de verdade (link compartilhado ou escolhida na seção Escolha).
     if (store.state.started) codec.write(store.state.palette);
   }
 }

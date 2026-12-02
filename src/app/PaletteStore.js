@@ -24,6 +24,8 @@ export const StoreEvent = Object.freeze({
   MESSAGE: 'message:changed',
   STARTED: 'app:started',
   RESET: 'app:reset',
+  /** v2.0.0: uma paleta entrou pela porta única (usePalette), de qualquer uma das 5 maneiras. */
+  CHOSEN: 'palette:chosen',
 });
 
 const HISTORY_LIMIT = 60;
@@ -284,12 +286,14 @@ export class PaletteStore {
     const msg = { kind: message.kind ?? 'success', text: message.text ?? FIRST_PALETTE_TEXT };
     if (this.#started) {
       this.setPalette(palette, { message: msg });
-      return;
+    } else {
+      this.#started = true;
+      this.#beforeReset = null;
+      this.setPalette(palette, { record: false, message: msg });
+      this.#bus.emit(StoreEvent.STARTED, this.state);
     }
-    this.#started = true;
-    this.#beforeReset = null;
-    this.setPalette(palette, { record: false, message: msg });
-    this.#bus.emit(StoreEvent.STARTED, this.state);
+    // Um só aviso para as 5 maneiras (quem mostra é o SectionLock): nenhum painel precisa repetir.
+    this.#bus.emit(StoreEvent.CHOSEN, this.state);
   }
 
   /** "Sortear um exemplo" (Escolha → Exemplos): uma das paletas prontas, ao acaso. */

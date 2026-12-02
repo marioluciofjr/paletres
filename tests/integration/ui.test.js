@@ -11,7 +11,6 @@ import { ComparisonGrid } from '../../src/ui/ComparisonGrid.js';
 import { PresetBar } from '../../src/ui/PresetBar.js';
 import { HistoryToolbar } from '../../src/ui/HistoryToolbar.js';
 import { HeroArt } from '../../src/ui/HeroArt.js';
-import { PaletteGate } from '../../src/ui/PaletteGate.js';
 import { HarmonyPanel } from '../../src/ui/HarmonyPanel.js';
 import { ColorGradingPanel } from '../../src/ui/ColorGradingPanel.js';
 import { HarmonyWorkbench } from '../../src/app/HarmonyWorkbench.js';
@@ -157,7 +156,8 @@ describe('ComparisonGrid', () => {
   it('mostra 3 cards (um por par) com veredito em linguagem simples (RF-03, RF-23)', () => {
     const cards = root.querySelectorAll('.cmp');
     expect(cards).toHaveLength(3);
-    expect(cards[0].querySelector('h3').textContent).toBe('Cores A e B');
+    // v2.0.0: o card fica dentro da subseção "As 3 combinações" (h3), por isso é h4.
+    expect(cards[0].querySelector('h4').textContent).toBe('Cores A e B');
     expect(cards[0].textContent).toContain('Excelente');
     expect(cards[2].textContent).toContain('Não use para texto');
   });
@@ -221,48 +221,25 @@ describe('PresetBar e HistoryToolbar', () => {
   });
 });
 
-// ---------- v1.1.0 ----------
+// ---------- v1.1.0 / v2.0.0 ----------
+// O antigo portão (PaletteGate) virou o SectionLock da v2.0.0: os testes dele estão em escolha.test.js.
 
-describe('PaletteGate e HeroArt (RF-25: o site abre sem paleta)', () => {
-  const page = () => {
-    document.body.innerHTML = `
-      <a data-component="skip-link" href="#comecar">Pular</a>
-      <nav><a id="link-tons" href="#tons">Tons</a></nav>
-      <button data-action="start" data-gate="locked">Gerar paleta</button>
-      <section id="comecar" data-gate="locked" tabindex="-1"></section>
-      <div data-gate="started" hidden><section id="paleta"><h2 id="paleta-title" tabindex="-1">P1</h2></section><section id="tons"></section></div>
-      <div id="hero-art"></div>`;
-    Element.prototype.scrollIntoView = () => {};
-    window.matchMedia = () => ({ matches: true, addEventListener() {} });
-  };
-
-  it('antes de gerar: ferramenta escondida, bolas vazias e link do menu leva ao aviso', () => {
-    page();
-    const toast = fakeToast();
-    new PaletteGate({ doc: document, win: window, store, bus, toast }).mount();
-    new HeroArt({ root: document.getElementById('hero-art'), store, bus }).mount();
-    expect(document.querySelector('[data-gate="started"]').hidden).toBe(true);
-    expect(document.querySelectorAll('.hero-dot--empty')).toHaveLength(3);
-    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
-    document.getElementById('link-tons').dispatchEvent(click);
-    expect(click.defaultPrevented).toBe(true);
-    expect(toast.messages.at(-1)).toMatch(/Gerar paleta/);
+describe('HeroArt: as 3 bolas do início', () => {
+  it('sem paleta: 3 bolas vazias com "?" e um rótulo que aponta para a Escolha', () => {
+    const art = document.createElement('div');
+    document.body.append(art);
+    new HeroArt({ root: art, store, bus }).mount();
+    expect(art.querySelectorAll('.hero-dot--empty')).toHaveLength(3);
+    expect(art.getAttribute('aria-label')).toMatch(/Escolha/);
   });
 
-  it('"Gerar paleta" libera a ferramenta, pinta as bolas, avisa e leva o foco ao Passo 1', () => {
-    page();
-    const toast = fakeToast();
-    new PaletteGate({ doc: document, win: window, store, bus, toast }).mount();
-    new HeroArt({ root: document.getElementById('hero-art'), store, bus }).mount();
-    document.querySelector('[data-action="start"]').click();
-    expect(store.state.started).toBe(true);
-    expect(document.querySelector('[data-gate="started"]').hidden).toBe(false);
-    expect(document.querySelector('[data-gate="locked"]').hidden).toBe(true);
-    expect(document.querySelectorAll('.hero-dot--empty')).toHaveLength(0);
-    expect(document.querySelectorAll('.hero-dot')).toHaveLength(3);
-    expect(document.querySelector('[data-component="skip-link"]').getAttribute('href')).toBe('#paleta-title');
-    expect(document.activeElement.id).toBe('paleta-title');
-    expect(toast.messages.at(-1)).toMatch(/Pronto/);
+  it('com a primeira paleta (qualquer uma das 5 maneiras), as bolas ganham as cores', () => {
+    const art = document.createElement('div');
+    document.body.append(art);
+    new HeroArt({ root: art, store, bus }).mount();
+    store.usePalette(Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']));
+    expect(art.querySelectorAll('.hero-dot--empty')).toHaveLength(0);
+    expect(art.querySelectorAll('.hero-dot')).toHaveLength(3);
   });
 });
 
@@ -294,7 +271,9 @@ describe('HarmonyPanel (RF-26: rascunho separado da paleta da pessoa)', () => {
     const draft = bench.state.palette;
     apply.click();
     expect(store.state.palette.equals(draft)).toBe(true);
-    expect(root.querySelector('.callout').textContent).toMatch(/Desfazer/);
+    // v2.0.0: o aviso é único para as 5 maneiras (o SectionLock mostra a mensagem do estado num toast).
+    expect(store.state.message.text).toMatch(/Desfazer/);
+    expect(root.querySelector('.callout').textContent).toBe('');
   });
 
   it('descartar devolve o rascunho para a paleta da pessoa', () => {

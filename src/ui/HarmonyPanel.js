@@ -72,8 +72,11 @@ export class HarmonyPanel {
 
     this.#bus.on(StoreEvent.SETTINGS, () => this.#renderSettings());
     this.#bus.on(DraftEvent.PALETTE, () => this.#renderDraft());
-    // A coluna "sua paleta atual" acompanha os passos 1 a 4 mesmo com um rascunho pendente.
+    // A coluna "sua paleta atual" acompanha a paleta da pessoa mesmo com um rascunho pendente.
     this.#bus.on(StoreEvent.PALETTE, () => this.#renderDraft());
+    // v2.0.0: antes da 1ª paleta, a coluna diz que ainda não há paleta (STARTED/RESET mudam isso).
+    this.#bus.on(StoreEvent.STARTED, () => this.#renderDraft());
+    this.#bus.on(StoreEvent.RESET, () => this.#renderDraft());
     this.#renderSettings();
     this.#renderDraft();
   }
@@ -117,7 +120,7 @@ export class HarmonyPanel {
       ]),
       this.#callout,
       Dom.el('div', { class: 'draft' }, [
-        Dom.el('div', { class: 'draft__col' }, [Dom.el('p', { class: 'draft__label', text: 'Sua paleta atual (passos 1 a 4)' }), this.#current]),
+        Dom.el('div', { class: 'draft__col' }, [Dom.el('p', { class: 'draft__label', text: 'Sua paleta atual' }), this.#current]),
         Dom.el('div', { class: 'draft__col' }, [Dom.el('p', { class: 'draft__label', text: 'Paleta nova (rascunho)' }), this.#draft, this.#draftStatus]),
       ]),
       Dom.el('div', { class: 'harmony__actions' }, [this.#apply, this.#discard]),
@@ -129,7 +132,7 @@ export class HarmonyPanel {
     const titleId = Dom.uid(`etapa-${n}`);
     return Dom.el('li', { class: 'form-step' }, [
       Dom.el('div', { class: 'form-step__body', role: 'group', 'aria-labelledby': titleId }, [
-        Dom.el('h3', { class: 'form-step__title', id: titleId, text: `Etapa ${n} de 3: ${title}` }),
+        Dom.el('h4', { class: 'form-step__title', id: titleId, text: `Etapa ${n} de 3: ${title}` }),
         Dom.el('p', { class: 'form-step__hint', text: hint }),
         ...children,
       ]),
@@ -161,7 +164,9 @@ export class HarmonyPanel {
       this.#say('Ainda não há paleta nova. Clique em "Gerar paleta nova" primeiro.');
       return;
     }
-    this.#say(this.#store.state.message.text);
+    // v2.0.0: o aviso de "paleta aplicada" é único para as 5 maneiras (SectionLock, evento CHOSEN).
+    this.#callout.textContent = '';
+    this.#fromDraft = false;
   }
 
   #onDiscard() {
@@ -207,7 +212,10 @@ export class HarmonyPanel {
 
   #renderDraft() {
     const { palette: draft, pending, message } = this.#bench.state;
-    this.#paint(this.#current, this.#store.state.palette, 'Sua paleta atual');
+    const { started, palette: mine } = this.#store.state;
+    // Sem paleta ainda, a paleta "escondida" do estado (as cores da marca) nunca aparece (RF-19).
+    if (started) this.#paint(this.#current, mine, 'Sua paleta atual');
+    else this.#empty(this.#current);
     this.#paint(this.#draft, draft, pending ? 'Paleta nova' : 'Paleta nova, ainda igual à sua');
     this.#draftStatus.textContent = pending ? 'Pronta para usar.' : 'Ainda igual à sua. Clique em "Gerar paleta nova".';
     this.#apply.setAttribute('aria-disabled', String(!pending));
@@ -224,6 +232,12 @@ export class HarmonyPanel {
       this.#callout.textContent = '';
       this.#fromDraft = false;
     }
+  }
+
+  /** Coluna "Sua paleta atual" antes da 1ª paleta. */
+  #empty(target) {
+    target.setAttribute('aria-label', 'Ainda não há paleta');
+    Dom.replace(target, [Dom.el('p', { class: 'draft__empty', text: 'Ainda não há paleta. Clique em "Usar esta paleta" para começar com a paleta nova.' })]);
   }
 
   #paint(target, palette, label) {

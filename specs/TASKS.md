@@ -1,4 +1,4 @@
-# TASKS — Paletrês
+| ✅ || ✅ || ✅ || ✅ || ✅ |# TASKS — Paletrês
 
 > Lista prática do trabalho. Atualize o status ao terminar cada tarefa, antes do commit.
 
@@ -81,3 +81,5 @@ v1.2.0 (T35–T38): paleta a partir de uma imagem e "Tons claros e escuros", com
 
 - Paletas com 4 ou 5 cores.
 - Modo OKLCH nos sliders.
+- Débito técnico (v2.0.0): `PaletteStore.start()` e `PaletteStore.generate()` ficaram sem uso na página (eram o antigo "Gerar paleta" e o "Sortear paleta"). Remover e migrar os testes de integração que ainda os usam.
+- Sugestão automática da Pantone: hoje quase sempre escolhe Monocromático ou Tons (contraste máximo sem ajuste). Avaliar com o Mário se ela deve preferir harmonias com mais variedade de matiz.

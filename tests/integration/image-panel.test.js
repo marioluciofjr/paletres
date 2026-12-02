@@ -116,7 +116,8 @@ describe('ImagePalettePanel: escolha manual e aplicação', () => {
     button('Usar esta paleta').click();
     expect(store.state.palette.hexes.join()).not.toBe(before);
     expect(store.canUndo).toBe(true);
-    expect(toast.messages.at(-1)).toContain('Desfazer');
+    // v2.0.0: o aviso vem do SectionLock (evento CHOSEN); aqui conferimos a mensagem do estado.
+    expect(store.state.message.text).toContain('Desfazer');
   });
 
   it('clicar em 3 peças monta a paleta com elas; a 4ª troca a mais antiga', async () => {

@@ -33,7 +33,8 @@ for (const theme of ['light', 'dark']) {
   test(`paleta da imagem: mosaico e sugestão sem violações sérias (tema ${theme})`, async ({ page }) => {
     await useTheme(page, theme);
     await page.goto(BRAND);
-    const panel = page.locator('[data-component="image-palette"]');
+    await page.locator('#tab-imagem').click();
+  const panel = page.locator('[data-component="image-palette"]');
     await panel.getByRole('button', { name: 'Usar imagem de exemplo' }).click();
     await panel.locator('.mosaic__tile').first().click();
     await expect(panel.locator('.image-suggestion')).toBeVisible();
@@ -96,6 +97,7 @@ for (const theme of ['light', 'dark']) {
 
 test('roda cromática: o foco é visível no controle inteiro', async ({ page }) => {
   await page.goto(BRAND);
+  await page.locator('#tab-harmonias').click(); // v2.0.0: a roda mora na aba Harmonias da Escolha
   const stage = page.locator('.wheel__stage');
   const before = await outlineOf(stage);
   await page.locator('.wheel__svg').focus();
@@ -121,7 +123,7 @@ test('regiões vivas não falam a cada passo do slider (no máximo 1 anúncio po
       }).observe(el, { childList: true, characterData: true, subtree: true });
     });
   });
-  const hue = page.locator('#paleta input[type="range"]').first();
+  const hue = page.locator('#ajuste input[type="range"]').first();
   await hue.focus();
   for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(1200);
@@ -134,6 +136,7 @@ for (const theme of ['light', 'dark']) {
   test(`mosaico: o foco aparece na peça, e a peça escolhida com foco ganha um 2º anel (tema ${theme})`, async ({ page }) => {
     await useTheme(page, theme);
     await page.goto(BRAND);
+    await page.locator('#tab-imagem').click();
     const panel = page.locator('[data-component="image-palette"]');
     await panel.getByRole('button', { name: 'Usar imagem de exemplo' }).click();
     const tile = panel.locator('.mosaic__tile').nth(1);
@@ -155,6 +158,7 @@ for (const theme of ['light', 'dark']) {
 test('mosaico a 320px: "Escolhida" cabe dentro da peça e a página não rola para o lado', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto(BRAND);
+  await page.locator('#tab-imagem').click();
   const panel = page.locator('[data-component="image-palette"]');
   await panel.getByRole('button', { name: 'Usar imagem de exemplo' }).click();
   const tiles = panel.locator('.mosaic__tile');
@@ -168,3 +172,23 @@ test('mosaico a 320px: "Escolhida" cabe dentro da peça e a página não rola pa
   const pageOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(pageOverflow).toBe(0);
 });
+
+// v2.0.0: as abas novas da Escolha (Sua paleta, Harmonias e Pantone) só aparecem depois do clique,
+// então a varredura geral não as vê. Aqui abrimos cada uma, nos 2 temas, e varremos a seção Escolha.
+for (const theme of ['light', 'dark']) {
+  for (const tab of ['sua-paleta', 'harmonias', 'pantone']) {
+    test(`Escolha → ${tab}: sem violações sérias (tema ${theme})`, async ({ page }) => {
+      await useTheme(page, theme);
+      await page.goto('/');
+      await page.locator(`#tab-${tab}`).click();
+      if (tab === 'pantone') await page.getByText('Ver outras harmonias com esta cor').click();
+      const { violations } = await new AxeBuilder({ page })
+        .include('#escolha')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      const serious = violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+      const report = serious.map((v) => `${v.id} (${v.impact}): ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
+      expect(report, report.join('\n')).toEqual([]);
+    });
+  }
+}

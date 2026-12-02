@@ -1,0 +1,370 @@
+/*
+ * v2.css — estilos da versão 2.0.0: seções Escolha, Ajuste, Compare, Exporte e Aprenda (RF-37 a RF-43).
+ *
+ * Fica num arquivo próprio para o components.css não crescer sem fim (alta coesão):
+ * aqui estão só as peças novas da 2.0 e os poucos ajustes nas antigas que mudaram de lugar.
+ * Cores: só os tokens da marca (roxo, cinza, ciano) nos pares permitidos; as cores do usuário
+ * ficam na moldura preta (exceção do DESIGN §1.1).
+ */
+
+/* ---------- Início: as 5 seções no lugar do antigo passo a passo ---------- */
+.steps li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ciano);
+}
+
+/* ---------- Aviso "Escolha uma paleta primeiro" (SectionLock) ---------- */
+.locked-note {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6);
+  border: var(--stroke-control) dashed var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.locked-note p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+.locked-note__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* ---------- Subseções (Ajuste e Compare) ---------- */
+.subsection {
+  margin-top: var(--space-12);
+}
+
+.subsection__title {
+  margin-bottom: var(--space-2);
+}
+
+.subsection__lead {
+  max-width: 72ch;
+}
+
+/* ---------- Escolha: as 5 abas ---------- */
+.gate__restore {
+  justify-content: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.choose__ready {
+  margin-bottom: var(--space-6);
+}
+
+.choose__tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+}
+
+/* Cada aba é um "card" clicável: ícone, nome e uma linha que explica a maneira. */
+.choose__tab {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'icon name'
+    'desc desc';
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: var(--target);
+  padding: var(--space-3) var(--space-4);
+  border: var(--stroke-control) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choose__tab .icon {
+  grid-area: icon;
+  width: 20px;
+  height: 20px;
+}
+
+.choose__name {
+  grid-area: name;
+  font-weight: 700;
+}
+
+.choose__desc {
+  grid-area: desc;
+  font-size: 0.8125rem;
+}
+
+/* Aba ativa: fundo de destaque (roxo no claro, ciano no escuro), nunca só a cor: a borda engrossa. */
+.choose__tab[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  border-width: var(--stroke-accent);
+}
+
+.choose__tab:focus-visible {
+  outline: var(--stroke-focus) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.choose__panel {
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  border: var(--stroke-control) solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.choose__panel:focus-visible {
+  outline: var(--stroke-focus) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.choose__lead {
+  max-width: 72ch;
+}
+
+/* O painel da imagem agora mora dentro de uma aba: sem a margem de quando ficava no Passo 3. */
+.choose__panel .image-palette {
+  margin-top: 0;
+}
+
+/* ---------- Exemplos ---------- */
+.presets {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  margin-bottom: 0;
+}
+
+.presets__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ---------- Sua paleta (HexEntryForm) ---------- */
+.hex-entry {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.hex-entry__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  width: 100%;
+}
+
+.hex-entry__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hex-entry__swatch {
+  flex: none;
+  width: var(--target);
+  height: var(--target);
+}
+
+.hex-entry__row .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.hex-entry__hint {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 720px) {
+  .hex-entry__fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+/* ---------- Harmonias antes da 1ª paleta ---------- */
+.draft__empty {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Pantone (PantonePanel + PantoneCard) ---------- */
+.pantone__year {
+  max-width: 320px;
+}
+
+.pantone__layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 760px) {
+  .pantone__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* O card imita um cartão de cor: bloco da cor em cima e a faixa cinza com código e nome embaixo. */
+.pantone-card {
+  --focus-ring: var(--roxo); /* a faixa é sempre cinza: o anel de foco roxo aparece nos 2 temas */
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3);
+  border: var(--stroke-control) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--cinza);
+  color: var(--roxo);
+}
+
+.pantone-card__chip {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+}
+
+.pantone-card__info {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+.pantone-card__info p {
+  margin: 0;
+}
+
+.pantone-card__year {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pantone-card__code {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.pantone-card__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.pantone-card__hex,
+.pantone-card__duo {
+  font-size: 0.875rem;
+}
+
+.pantone-card__links {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pantone-card__links a {
+  display: inline-block;
+  padding-block: var(--space-1);
+  color: var(--roxo);
+  font-weight: 700;
+}
+
+.pantone__result {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.pantone__suggestion {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pantone__more summary {
+  display: inline-flex;
+  list-style: none;
+  cursor: pointer;
+}
+
+.pantone__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.pantone__more[open] summary {
+  margin-bottom: var(--space-3);
+}
+
+.pantone-options {
+  display: grid;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pantone-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pantone-option__name {
+  flex: 1 1 160px;
+  font-weight: 700;
+}
+
+.pantone-option__chips {
+  display: inline-flex;
+}
+
+.pantone-option__hexes {
+  font-size: 0.8125rem;
+}
+
+.pantone__article {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-6) 0 var(--space-2);
+  font-weight: 700;
+}
+
+.pantone__article a {
+  display: inline-block;
+  padding-block: var(--space-2);
+}
+
+.pantone__legal {
+  margin: 0;
+  font-size: 0.8125rem;
+  max-width: 80ch;
+}
+
+/* ---------- Aprenda ---------- */
+.learn__cta {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+/* Harmonias antes da 1ª paleta: o aviso ocupa a coluna inteira (a grade é de 3 amostras). */
+.draft__swatches .draft__empty {
+  grid-column: 1 / -1;
+}

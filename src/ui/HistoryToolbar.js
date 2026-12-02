@@ -1,8 +1,9 @@
 /**
- * HistoryToolbar — Sortear paleta, Desfazer, Refazer (RF-21) e Começar do zero, com atalhos de teclado:
+ * HistoryToolbar — Desfazer, Refazer (RF-21) e Começar do zero, com atalhos de teclado:
  * Ctrl+Z desfaz; Ctrl+Shift+Z ou Ctrl+Y refaz (Cmd no Mac).
  *
- * - "Sortear paleta" vem primeiro: é a ação de um clique mais útil para quem está começando.
+ * - v2.0.0: o "Sortear paleta" saiu daqui. Sortear é uma maneira de começar e mora na seção Escolha
+ *   (Exemplos → "Sortear um exemplo"); o Ajuste fica só com o que ajusta a paleta atual.
  * - Usamos aria-disabled (e não disabled): o botão continua focável, então o foco não
  *   "cai" para o início da página quando o histórico acaba.
  * - Os atalhos ficam desligados enquanto a pessoa digita num campo de texto.
@@ -29,12 +30,6 @@ export class HistoryToolbar {
   }
 
   mount() {
-    const shuffle = Dom.el('button', {
-      type: 'button',
-      class: 'btn btn--ghost',
-      'data-action': 'shuffle',
-      on: { click: () => this.#store.generate({ random: true }) },
-    }, [Icons.svg('shuffle'), 'Sortear paleta']);
     // Botão indisponível clicado: em vez de silêncio, explicamos o porquê.
     const undo = () => { if (!this.#store.undo()) this.#toast?.show('Nada para desfazer ainda.'); };
     const redo = () => { if (!this.#store.redo()) this.#toast?.show('Nada para refazer.'); };
@@ -48,7 +43,7 @@ export class HistoryToolbar {
     const reset = Dom.el('button', { type: 'button', class: 'btn btn--ghost toolbar__reset', 'data-action': 'reset', on: { click: () => this.#store.reset() } },
       [Icons.svg('x'), 'Começar do zero']);
 
-    Dom.replace(this.#root, [shuffle, this.#undo, this.#redo, reset]);
+    Dom.replace(this.#root, [this.#undo, this.#redo, reset]);
     this.#bus.on(StoreEvent.HISTORY, () => this.#render());
     this.#doc.addEventListener('keydown', (e) => this.#onKey(e));
     this.#render();

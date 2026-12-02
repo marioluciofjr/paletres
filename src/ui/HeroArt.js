@@ -1,7 +1,7 @@
 /**
  * HeroArt — as 3 bolas sobrepostas do topo da página, pintadas com a paleta atual.
  * Mostra, logo no primeiro olhar, que o site trabalha com 3 cores.
- * Antes de a pessoa clicar em "Gerar paleta" (v1.1.0), mostra 3 círculos vazios com "?".
+ * Antes da primeira paleta, mostra 3 círculos vazios com "?" (v1.1.0; na 2.0, a paleta vem da seção Escolha).
  * As velocidades do parallax de cada bola ficam no CSS (ver ParallaxScene).
  */
 import { Palette } from '../domain/palette/Palette.js';
@@ -42,7 +42,7 @@ export class HeroArt {
 
   /** Paleta ainda vazia: 3 círculos tracejados, sem cor nenhuma. */
   #renderEmpty() {
-    this.#root.setAttribute('aria-label', 'Sua paleta ainda está vazia. Clique em Gerar paleta.');
+    this.#root.setAttribute('aria-label', 'Sua paleta ainda está vazia. Escolha uma na seção Escolha.');
     Dom.replace(this.#root, Palette.LABELS.map(() =>
       Dom.el('span', { class: 'hero-dot hero-dot--empty' }, [Dom.el('span', { class: 'hero-dot__q', 'aria-hidden': 'true', text: '?' })])));
   }

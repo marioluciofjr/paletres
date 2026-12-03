@@ -13,6 +13,7 @@
 ## Índice
 
 * [Introdução](#introdução)
+* [Novidades da versão 2.0](#novidades-da-versão-20)
 * [Acesse o site](#acesse-o-site)
 * [Estrutura do projeto](#estrutura-do-projeto)
   * [As 5 seções](#as-5-seções)
@@ -39,6 +40,22 @@ O Paletrês gera uma paleta de 3 cores e mostra, na hora, se as cores combinam e
 A ideia nasceu de um incômodo. As ferramentas de contraste da WCAG comparam só **duas** cores, mas uma paleta de interface quase sempre tem **três** papéis: fundo, texto e destaque. Com 3 cores existem 3 pares, e era preciso fazer a conta de cada um à mão.
 
 O Paletrês junta essa conta e tudo o que há de útil em outros sites para designers num lugar só. É um "Megazord" de recursos para analisar paletas, feito para designers e também para quem não é designer.
+
+## Novidades da versão 2.0
+
+A versão 2.0 reorganizou o site para dar mais autonomia a quem usa. Os links compartilhados das versões anteriores (`?p=`) continuam funcionando.
+
+| Novidade | O que muda para você |
+|----------|----------------------|
+| **5 seções no lugar do passo a passo** | O site agora tem Escolha, Ajuste, Compare, Exporte e Aprenda, todas visíveis desde o início. Antes de ter uma paleta, cada seção explica o que você vai encontrar nela |
+| **5 maneiras de começar** | Na seção Escolha, você começa por um exemplo pronto (ou sorteia um), digita os códigos que já tem, tira as cores de uma imagem, usa uma harmonia do círculo cromático ou parte da Cor do Ano da Pantone |
+| **Cor do Ano Pantone, de 2000 a 2027** | Escolha um ano: a cor dele vira a cor A, sem mudar, e o Paletrês sugere as outras duas com contraste AAA. Dá para ver a sugestão de cada uma das 11 harmonias |
+| **Contraste junto do ajuste** | As 3 comparações pela WCAG abrem a seção Ajuste, logo antes de Matiz, Saturação e Brilho: você mexe na cor e vê o resultado na hora |
+| **60-30-10 com fundo claro ou escuro** | Na seção Compare, a cor mais clara ou a mais escura vai para o fundo com um clique. Os seletores manuais continuam, para testar também a cor do meio |
+| **Aprenda sobre a Pantone** | Dois cards novos: quem é a Pantone e por que ela importa para designers, e como ela escolhe a Cor do Ano |
+| **Começar do zero na Escolha** | O botão fica onde a paleta nasce. Apagou sem querer? "Recuperar minha paleta" aparece no mesmo lugar |
+
+O histórico completo de versões está no [CHANGELOG](CHANGELOG.md).
 
 ## Acesse o site
 

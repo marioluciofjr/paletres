@@ -15,4 +15,5 @@ ajustes.md
 .ignore
 
 # Cards oficiais da Pantone (marca registrada): só referência local, nunca no GitHub (ADR-21).
-pantone/
+# A barra no começo limita a regra à pasta da raiz: src/domain/pantone/ (o código) vai para o Git.
+/pantone/

@@ -95,6 +95,7 @@ Os valores de contrato do APCA saíram na v1.1.0, junto com o APCA (ADR-10).
 | Avisos das seções, abas, Sua paleta, exemplos, Pantone, 60-30-10 e harmonias antes da 1ª paleta | `integration/escolha.test.js` |
 | O site real com as 5 seções, as 5 maneiras de começar, a Pantone e o Aprenda | `e2e/site.spec.js` |
 | Axe nas abas Sua paleta, Harmonias e Pantone, nos 2 temas | `e2e/a11y.spec.js` |
+| "Começar do zero" na Escolha: o botão, "Sua paleta" em branco e a Pantone em 2027 | `integration/escolha.test.js` (3 testes) e `e2e/site.spec.js` (2 testes) |
 | Correções das auditorias (foco em "Recuperar", anúncios sem sobreposição, descrição das abas, link que abre a aba Pantone, anúncio do ano com pausa, ordem da sugestão Pantone) | `integration/escolha.test.js` (6 testes) e `e2e/site.spec.js` |
 
 Testes da 1.x que mudaram de propósito na 2.0: a 1ª paleta não tem "antes" para desfazer (ADR-23); o aviso de "paleta aplicada" é único (evento `palette:chosen`); os testes do antigo `PaletteGate` viraram testes do `SectionLock` e do `HeroArt`.

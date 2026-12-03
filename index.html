@@ -96,6 +96,10 @@
               <span class="info-panel__source">Fonte oficial: <a href="https://www.w3.org/TR/css-color-4/#hex-notation" target="_blank" rel="noopener noreferrer">W3C, CSS Color Module Level 4<span class="visually-hidden"> (abre em nova aba)</span></a></span></div>
           </header>
 
+          <!-- "Começar do zero" (RF-44): só com paleta; o "Recuperar minha paleta" aparece no mesmo lugar depois. -->
+          <div class="choose__toolbar" data-lock="content" hidden>
+            <button class="btn btn--ghost" type="button" data-action="reset"><span data-icon="x"></span>Começar do zero</button>
+          </div>
           <p class="gate__restore" data-component="restore" hidden>Apagou sem querer?
             <button class="btn btn--ghost btn--sm" type="button" data-action="restore"><span data-icon="undo"></span>Recuperar minha paleta</button></p>
           <div class="choose" data-component="choose">

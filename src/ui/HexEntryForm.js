@@ -7,6 +7,7 @@
  * senão, cada campo com problema ganha uma mensagem em texto e o foco vai para o primeiro.
  */
 import { Color } from '../domain/color/Color.js';
+import { StoreEvent } from '../app/PaletteStore.js';
 import { Palette } from '../domain/palette/Palette.js';
 import { Dom } from './Dom.js';
 import { Icons } from './Icons.js';
@@ -16,11 +17,13 @@ const EXAMPLES = Object.freeze(['264653', '#E9C46A', 'F4F1DE']);
 export class HexEntryForm {
   #root;
   #store;
+  #bus;
   #fields = [];
 
-  constructor({ root, store }) {
+  constructor({ root, store, bus = null }) {
     this.#root = root;
     this.#store = store;
+    this.#bus = bus;
   }
 
   mount() {
@@ -30,6 +33,16 @@ export class HexEntryForm {
       Dom.el('button', { type: 'submit', class: 'btn btn--primary', 'data-action': 'use-hex' }, [Icons.svg('check'), 'Usar esta paleta']),
     ]);
     Dom.replace(this.#root, [form]);
+    // "Começar do zero" (RF-44): os 3 campos voltam em branco, sem amostra e sem erro.
+    this.#bus?.on(StoreEvent.RESET, () => this.#clear());
+  }
+
+  #clear() {
+    for (const f of this.#fields) {
+      f.input.value = '';
+      f.swatch.style.background = '';
+      this.#clearError(f);
+    }
   }
 
   #field(label, i) {

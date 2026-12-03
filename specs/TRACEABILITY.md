@@ -46,11 +46,12 @@
 | RF-41 Aprenda → Pantone | T47 | `index.html` (`#aprenda`) | `e2e/site.spec.js` | ✅ |
 | RF-42 60-30-10 claro/escuro | T42, T46 | `domain/proportion/RoleAdvisor.js`, `app/PaletteStore.js` (`setBackground`), `ui/UsageMockupPanel.js` | `integration/store.test.js`, `integration/escolha.test.js`, `e2e/site.spec.js` | ✅ |
 | RF-43 "Voltar para Escolha" | T43 | `ui/BackToStepButton.js`, `index.html` | `e2e/site.spec.js` | ✅ |
+| RF-44 "Começar do zero" na Escolha | T50 | `index.html` (`.choose__toolbar`), `ui/SectionLock.js`, `ui/HistoryToolbar.js`, `ui/HexEntryForm.js`, `ui/PantonePanel.js` | `integration/escolha.test.js`, `e2e/site.spec.js` | ✅ |
 | RF-30 Passos 1 a 4 seguidos | T25 | `index.html` | `e2e/site.spec.js` | ✅ |
 | RNF-01 WCAG 2.2 AA na interface | T03, T14, T16 | todo `ui/` | `e2e/a11y.spec.js` + 2 ciclos de auditoria | ✅ |
 | RNF-02 Identidade Prazo Certo | T10, T16 | `styles/*` | auditor UX (2 ciclos, aprovado) | ✅ |
 | RNF-03 Site estático | T01, T17 | `vite.config.js` | `npm run build` + `vite preview` | ✅ |
 | RNF-04 OOP e camadas | todas | `src/**` | revisão de código + lint | ✅ |
-| RNF-06 TDD | todas | — | `tests/**` (390 Vitest + 85 Playwright na v2.0.0) | ✅ |
+| RNF-06 TDD | todas | — | `tests/**` (393 Vitest + 87 Playwright na v2.0.0) | ✅ |
 | RNF-09 Didático para não designers | T11–T13, T16 | `ui/*`, textos | e2e + auditor UX (aprovado) | ✅ |
 | RNF-07 Movimento reduzido | T10, T24 | `ui/ParallaxScene.js` | `e2e/site.spec.js` | ✅ |

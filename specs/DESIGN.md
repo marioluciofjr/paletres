@@ -63,8 +63,8 @@ Ordem das seções, todas com âncora no menu:
 Ordem da v2.0.0 (seções, não passos; RF-37):
 
 1. **Início** (`#inicio`): hero com as 3 bolas (parallax), a frase, as seções **Escolha · Ajuste · Compare · Exporte · Aprenda** e o CTA "Escolher minha paleta" (âncora para `#escolha`). Com paleta, o CTA vira "Ver minha paleta" (âncora para `#ajuste`).
-2. **Escolha** (`#escolha`): 5 abas com ícone e nome (Exemplos, Sua paleta, Imagem, Harmonias, Pantone) e o painel da aba ativa. Teclado: setas entre as abas (padrão de abas do WAI-ARIA). Depois de "Começar do zero", o aviso "Recuperar minha paleta" aparece no topo da seção.
-3. **Ajuste** (`#ajuste`): Desfazer/Refazer/Começar do zero, as 3 cores, **as 3 comparações com "Consertar contraste"** e, por fim, Matiz, Saturação e Brilho.
+2. **Escolha** (`#escolha`): 5 abas com ícone e nome (Exemplos, Sua paleta, Imagem, Harmonias, Pantone) e o painel da aba ativa. Teclado: setas entre as abas (padrão de abas do WAI-ARIA). Com paleta, o botão "Começar do zero" fica à direita, acima das abas (RF-44); depois dele, no mesmo lugar, aparece "Recuperar minha paleta".
+3. **Ajuste** (`#ajuste`): Desfazer/Refazer, as 3 cores, **as 3 comparações com "Consertar contraste"** e, por fim, Matiz, Saturação e Brilho.
 4. **Compare** (`#compare`): 60-30-10 (sugestão, fundo claro, fundo escuro e seletores manuais) com os mockups, color grading, daltonismo (`#daltonismo`) e tons claros e escuros (`#tons`).
 5. **Exporte** (`#exporte`), **Aprenda** (`#aprenda`, com os cards da Pantone), **Sobre**, CTA e rodapé.
 6. **Aviso sem paleta** (Ajuste, Compare e Exporte): card tracejado com "Escolha uma paleta primeiro" e o botão "Ir para Escolha".

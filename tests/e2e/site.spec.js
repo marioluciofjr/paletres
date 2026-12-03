@@ -84,6 +84,33 @@ test.describe('Seções e começo (RF-37, RF-38)', () => {
   });
 });
 
+test.describe('"Começar do zero" na Escolha (RF-44)', () => {
+  test('fica na seção Escolha (não no Ajuste) e só aparece com paleta', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: 'Começar do zero' })).toBeHidden();
+    await page.goto(BRAND);
+    const reset = page.getByRole('button', { name: 'Começar do zero' });
+    await expect(reset).toBeVisible();
+    expect(await reset.evaluate((el) => el.closest('section').id)).toBe('escolha');
+    await expect(page.locator('#ajuste').getByRole('button', { name: 'Começar do zero' })).toHaveCount(0);
+  });
+
+  test('"Sua paleta" volta em branco e a Pantone volta para 2027', async ({ page }) => {
+    await page.goto(BRAND);
+    await openTab(page, 'sua-paleta');
+    const hex = page.locator('#painel-sua-paleta');
+    await hex.getByLabel('Cor A').fill('264653');
+    await hex.getByLabel('Cor B').fill('zzz');
+    await openTab(page, 'pantone');
+    await page.locator('#painel-pantone').getByLabel('Escolha o ano da Cor do Ano Pantone').selectOption('2025');
+    await page.getByRole('button', { name: 'Começar do zero' }).click();
+    await expect(page.locator('#painel-pantone').getByLabel('Escolha o ano da Cor do Ano Pantone')).toHaveValue('2027');
+    await expect(page.locator('#painel-pantone .pantone-card')).toContainText('Aqua Splash');
+    await openTab(page, 'sua-paleta');
+    for (const label of ['Cor A', 'Cor B', 'Cor C']) await expect(hex.getByLabel(label)).toHaveValue('');
+  });
+});
+
 test.describe('Escolha: as 5 abas (RF-38)', () => {
   test('5 abas; setas do teclado andam entre elas e mostram o painel certo', async ({ page }) => {
     await page.goto('/');

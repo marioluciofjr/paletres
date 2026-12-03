@@ -1,7 +1,8 @@
 /**
- * HistoryToolbar — Desfazer, Refazer (RF-21) e Começar do zero, com atalhos de teclado:
+ * HistoryToolbar — Desfazer e Refazer (RF-21), com atalhos de teclado:
  * Ctrl+Z desfaz; Ctrl+Shift+Z ou Ctrl+Y refaz (Cmd no Mac).
  *
+ * - v2.0.0: o "Começar do zero" foi para a seção Escolha (RF-44), onde a paleta nasce.
  * - v2.0.0: o "Sortear paleta" saiu daqui. Sortear é uma maneira de começar e mora na seção Escolha
  *   (Exemplos → "Sortear um exemplo"); o Ajuste fica só com o que ajusta a paleta atual.
  * - Usamos aria-disabled (e não disabled): o botão continua focável, então o foco não
@@ -38,12 +39,7 @@ export class HistoryToolbar {
     this.#redo = Dom.el('button', { type: 'button', class: 'btn btn--ghost', 'data-action': 'redo', 'aria-keyshortcuts': 'Control+Shift+Z', on: { click: redo } },
       [Icons.svg('redo'), 'Refazer']);
 
-    // "Começar do zero" (pedido do Mário): apaga a paleta e volta aos círculos com "?".
-    // Fica separado de Desfazer/Refazer (à direita), para não ser clicado por engano (auditoria UX A2).
-    const reset = Dom.el('button', { type: 'button', class: 'btn btn--ghost toolbar__reset', 'data-action': 'reset', on: { click: () => this.#store.reset() } },
-      [Icons.svg('x'), 'Começar do zero']);
-
-    Dom.replace(this.#root, [this.#undo, this.#redo, reset]);
+    Dom.replace(this.#root, [this.#undo, this.#redo]);
     this.#bus.on(StoreEvent.HISTORY, () => this.#render());
     this.#doc.addEventListener('keydown', (e) => this.#onKey(e));
     this.#render();

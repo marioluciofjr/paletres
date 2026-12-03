@@ -30,6 +30,9 @@ export class SectionLock {
   }
 
   mount() {
+    // "Começar do zero" mora na Escolha (pedido do Mário, RF-44): é onde a paleta nasce e onde
+    // o "Recuperar minha paleta" aparece logo depois. Ele só fica visível com paleta ([data-lock="content"]).
+    this.#doc.querySelector('[data-action="reset"]')?.addEventListener('click', () => this.#store.reset());
     this.#doc.querySelector('[data-action="restore"]')?.addEventListener('click', () => {
       if (!this.#store.restore()) return;
       this.#toast.show(this.#store.state.message.text);

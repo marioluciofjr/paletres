@@ -11,6 +11,7 @@
 import { PantoneCatalog } from '../domain/pantone/PantoneCatalog.js';
 import { Palette } from '../domain/palette/Palette.js';
 import { PantonePaletteBuilder } from '../app/PantonePaletteBuilder.js';
+import { StoreEvent } from '../app/PaletteStore.js';
 import { Dom } from './Dom.js';
 import { Icons } from './Icons.js';
 import { PantoneCard } from './PantoneCard.js';
@@ -18,6 +19,7 @@ import { PantoneCard } from './PantoneCard.js';
 export class PantonePanel {
   #root;
   #store;
+  #bus;
   #catalog;
   #builder;
   #cache = new Map();
@@ -28,9 +30,10 @@ export class PantonePanel {
   #live;
   #liveTimer = null;
 
-  constructor({ root, store, catalog = new PantoneCatalog(), builder = new PantonePaletteBuilder() }) {
+  constructor({ root, store, bus = null, catalog = new PantoneCatalog(), builder = new PantonePaletteBuilder() }) {
     this.#root = root;
     this.#store = store;
+    this.#bus = bus;
     this.#catalog = catalog;
     this.#builder = builder;
   }
@@ -69,6 +72,17 @@ export class PantonePanel {
       ]),
       Dom.el('p', { class: 'pantone__legal' }, 'PANTONE® é marca registrada da Pantone LLC. O Paletrês não tem relação com a Pantone: só cita o código e o nome de cada Cor do Ano, como referência. Os HEX são aproximados (fonte: Color Name), porque uma cor Pantone é definida em tinta e tecido, e a tela só chega perto dela.'),
     ]);
+    this.#render();
+    // "Começar do zero" (RF-44): volta para o ano mais recente, com "Ver outras harmonias" fechado.
+    this.#bus?.on(StoreEvent.RESET, () => this.#resetYear());
+  }
+
+  #resetYear() {
+    clearTimeout(this.#liveTimer);
+    this.#live.textContent = '';
+    this.#select.value = String(this.#catalog.list()[0].year);
+    const more = this.#root.querySelector('.pantone__more');
+    if (more) more.open = false;
     this.#render();
   }
 

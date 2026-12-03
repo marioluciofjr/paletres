@@ -19,6 +19,7 @@ Versão maior porque a página mudou de estrutura: os "passos" viraram seções 
 
 - As 3 comparações de contraste abrem a seção Ajuste, antes de Matiz, Saturação e Brilho.
 - O botão fixo "Voltar ao Passo 1" virou **"Voltar para Escolha"**.
+- **"Começar do zero" agora fica na seção Escolha.** Depois dele, "Sua paleta" volta em branco e a Pantone volta para 2027.
 - O "Gerar paleta" aleatório virou "Sortear um exemplo" (Escolha → Exemplos), e o "Sortear paleta" saiu da barra do Ajuste.
 - Um só aviso de "paleta aplicada" para as 5 maneiras de começar.
 

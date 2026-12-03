@@ -74,6 +74,7 @@ O **Paletrês** é um site estático de uma página (one page). Ele:
 | RF-41 | **Aprenda** ganha 2 cards: "Quem é a Pantone e por que ela importa para designers" e "Como a Pantone escolhe a Cor do Ano" (com destaque para o artigo oficial). | Must |
 | RF-42 | **60-30-10 com fundo claro ou escuro** (Compare): opções "Sugestão do Paletrês", "Fundo claro" (a cor mais clara no fundo) e "Fundo escuro" (a mais escura no fundo). Os seletores manuais de papel continuam, para testar também a cor do meio. | Must |
 | RF-43 | O botão fixo do RF-36 passa a se chamar **"Voltar para Escolha"** e leva à seção Escolha. | Should |
+| RF-44 | **"Começar do zero" na seção Escolha** (pedido do Mário depois do 1º teste da 2.0): o botão sai da barra do Ajuste e fica na Escolha, acima das abas, só quando há paleta (no mesmo lugar do "Recuperar minha paleta"). Ao começar do zero, "Sua paleta" volta com os 3 campos em branco (sem amostra e sem erro) e a Pantone volta para 2027, com "Ver outras harmonias" fechado. | Must |
 | RF-30 | **Passos seguidos** (v1.1.0): a ordem da página é Passo 1 (Escolha) → 2 (Confira) → 3 (Teste) → 4 (Exporte) e só depois os extras (Daltonismo, Harmonias, Tons), cada um com uma etiqueta que diz se usa a paleta atual ou cria outra. | Must |
 
 ## 5. Requisitos não funcionais

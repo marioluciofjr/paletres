@@ -100,8 +100,8 @@ class PaletresApp {
       // Escolha: as 5 maneiras de começar (RF-38), todas pela porta única PaletteStore.usePalette.
       new ChooseTabs({ root: this.#slot('choose'), win: this.#win }),
       new PresetBar({ root: this.#slot('presets'), store }),
-      new HexEntryForm({ root: this.#slot('hex-entry'), store }),
-      new PantonePanel({ root: this.#slot('pantone'), store }),
+      new HexEntryForm({ root: this.#slot('hex-entry'), store, bus }),
+      new PantonePanel({ root: this.#slot('pantone'), store, bus }),
       new HistoryToolbar({ root: this.#slot('history'), store, bus, doc: this.#doc, toast }),
       new ColorSlots({ root: this.#slot('slots'), store, bus, clipboard, toast }),
       new HsbSliderPanel({ root: this.#slot('hsb'), store, bus }),

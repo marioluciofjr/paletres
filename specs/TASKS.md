@@ -70,6 +70,7 @@ Legenda: ✅ concluída · 🔄 em andamento · ⏳ pendente
 | T47 | Aprenda: Quem é a Pantone e Como a Pantone escolhe a Cor do Ano | RF-41 | Claude | ⏳ |
 | T48 | Testes e2e da nova estrutura, axe nos 2 temas e auditorias: a11y-web (1 achado alto, foco perdido em "Recuperar minha paleta", corrigido; 3 médios e 6 baixos corrigidos) e UX (aprovado; itens aplicados, exceto os que contrariam decisões do Mário: numerar as seções, renomear "Sua paleta" e juntar os 2 cards da Pantone) | RNF-01, RNF-06 | Claude | ✅ |
 | T49 | README, CHANGELOG e versão 2.0.0 | RNF-03 | Claude | ✅ |
+| T50 | "Começar do zero" na Escolha; "Sua paleta" em branco e Pantone em 2027 depois dele | RF-44 | Claude | ✅ |
 
 ## Próximo passo
 

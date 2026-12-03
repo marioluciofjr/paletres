@@ -6,7 +6,7 @@
 ![license - Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green)
 ![versão - 2.0.0](https://img.shields.io/badge/vers%C3%A3o-2.0.0-230023)
 ![acessibilidade - WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-230023)
-![testes - 390 Vitest + 85 Playwright](https://img.shields.io/badge/testes-390%20Vitest%20%2B%2085%20Playwright-230023)
+![testes - 393 Vitest + 87 Playwright](https://img.shields.io/badge/testes-393%20Vitest%20%2B%2087%20Playwright-230023)
 ![site - prazocerto.me](https://img.shields.io/badge/site-prazocerto.me-230023)
 ![linkedin - @marioluciofjr](https://img.shields.io/badge/linkedin-marioluciofjr-blue)
 
@@ -62,8 +62,8 @@ O site é uma página única (one page), dividida em 5 seções. Ele abre com 3 
 
 | Seção | O que você faz | Recursos |
 |-------|----------------|----------|
-| Escolha | Começa ou troca a paleta | 5 maneiras de começar, em abas (veja abaixo) |
-| Ajuste | Edita as cores e confere se dá para ler | As 3 cores (campo HEX e seletor visual), Desfazer, Refazer e Começar do zero; as 3 comparações pela WCAG 2.2 (uma por par, com as duas prévias), com veredito em linguagem simples e o botão Consertar contraste (AA ou AAA); e os sliders de Matiz, Saturação e Brilho |
+| Escolha | Começa ou troca a paleta | 5 maneiras de começar, em abas (veja abaixo), e o botão Começar do zero |
+| Ajuste | Edita as cores e confere se dá para ler | As 3 cores (campo HEX e seletor visual), Desfazer e Refazer; as 3 comparações pela WCAG 2.2 (uma por par, com as duas prévias), com veredito em linguagem simples e o botão Consertar contraste (AA ou AAA); e os sliders de Matiz, Saturação e Brilho |
 | Compare | Vê a paleta em uso | Mockups de site e de app pela regra 60-30-10 (sugestão do Paletrês, fundo claro, fundo escuro ou papéis escolhidos à mão), color grading numa foto, simulação de daltonismo e tons claros e escuros |
 | Exporte | Leva a paleta embora | Imagem PNG, variáveis CSS, JSON e link compartilhável (`?p=rrggbb-rrggbb-rrggbb`) |
 | Aprenda | Entende os conceitos | Contraste, harmonias, proporção áurea, Fibonacci, 60-30-10, tons, daltonismo, color grading, cores em imagens com IA e a Pantone, sempre com fonte oficial |

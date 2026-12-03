@@ -396,3 +396,10 @@
     transition: none;
   }
 }
+
+/* "Começar do zero" na Escolha (RF-44): à direita, longe das abas, para não ser clicado por engano. */
+.choose__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-4);
+}

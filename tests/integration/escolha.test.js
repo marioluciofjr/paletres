@@ -385,3 +385,55 @@ describe('Correções das auditorias da v2.0.0', () => {
     expect(order.findIndex((c) => String(c).includes('btn'))).toBeLessThan(order.indexOf('image-suggestion__message'));
   });
 });
+
+describe('"Começar do zero" na seção Escolha (RF-44)', () => {
+  const page = () => {
+    document.body.innerHTML = `
+      <section id="escolha"><h2 id="escolha-title" tabindex="-1">Escolha</h2>
+        <div data-lock="content" hidden><button data-action="reset">Começar do zero</button></div>
+        <p data-component="restore" hidden><button data-action="restore">Recuperar</button></p></section>
+      <section id="ajuste"><h2 id="ajuste-title" tabindex="-1">Ajuste</h2></section>`;
+    new SectionLock({ doc: document, win: window, store, bus, toast }).mount();
+  };
+  const reset = () => document.querySelector('[data-action="reset"]');
+
+  it('o botão fica na Escolha, só aparece com paleta e apaga a paleta ao clicar', () => {
+    page();
+    expect(reset().closest('[data-lock]').hidden).toBe(true);
+    store.usePalette(Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']));
+    expect(reset().closest('[data-lock]').hidden).toBe(false);
+    reset().click();
+    expect(store.state.started).toBe(false);
+    expect(document.activeElement.id).toBe('escolha-title');
+  });
+
+  it('"Sua paleta" volta em branco: campos, amostras e erros', () => {
+    const root = document.createElement('div');
+    document.body.append(root);
+    new HexEntryForm({ root, store, bus }).mount();
+    const inputs = root.querySelectorAll('input');
+    type(inputs[0], '264653');
+    type(inputs[1], 'zzz');
+    root.querySelector('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    store.usePalette(Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']));
+    store.reset();
+    expect([...inputs].map((i) => i.value)).toEqual(['', '', '']);
+    expect([...root.querySelectorAll('.hex-entry__swatch')].every((sw) => sw.style.background === '')).toBe(true);
+    expect(root.querySelectorAll('[aria-invalid]')).toHaveLength(0);
+    expect([...root.querySelectorAll('.field__error')].every((e) => e.textContent === '')).toBe(true);
+  });
+
+  it('a Pantone volta para 2027 (Aqua Splash)', () => {
+    const root = document.createElement('div');
+    document.body.append(root);
+    new PantonePanel({ root, store, bus }).mount();
+    const select = root.querySelector('select');
+    select.value = '2025';
+    select.dispatchEvent(new Event('change'));
+    store.usePalette(Palette.fromHexes(['#264653', '#E9C46A', '#F4F1DE']));
+    store.reset();
+    expect(select.value).toBe('2027');
+    expect(root.querySelector('.pantone-card').textContent).toContain('Aqua Splash');
+    expect(root.querySelector('.pantone__more').open).toBe(false);
+  });
+});
